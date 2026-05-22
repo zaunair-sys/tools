@@ -112,6 +112,45 @@ import { tool as macAddressLookup } from './mac-address-lookup';
 import { tool as xmlFormatter } from './xml-formatter';
 import { tool as yamlViewer } from './yaml-viewer';
 
+// New text tool imports
+import { tool as add_random } from './add-random';
+import { tool as align_text } from './align-text';
+import { tool as change_alphabet } from './change-alphabet';
+import { tool as extract_fragment } from './extract-fragment';
+import { tool as fake_text } from './fake-text';
+import { tool as find_replace } from './find-replace';
+import { tool as font_styles } from './font-styles';
+import { tool as highlight_tool } from './highlight-tool';
+import { tool as indent_text } from './indent-text';
+import { tool as join_text } from './join-text';
+import { tool as letters_digits } from './letters-digits';
+import { tool as morse_code } from './morse-code';
+import { tool as pad_text } from './pad-text';
+import { tool as palindrome_tool } from './palindrome-tool';
+import { tool as printf_text } from './printf-text';
+import { tool as random_text } from './random-text';
+import { tool as regexp_text } from './regexp-text';
+import { tool as repeat_text } from './repeat-text';
+import { tool as replace_letters } from './replace-letters';
+import { tool as reverse_text } from './reverse-text';
+import { tool as rotate_flip } from './rotate-flip';
+import { tool as shift_letters } from './shift-letters';
+import { tool as slice_text } from './slice-text';
+import { tool as split_text } from './split-text';
+import { tool as symbols_tool } from './symbols-tool';
+import { tool as text_cleanup } from './text-cleanup';
+import { tool as text_formatting } from './text-formatting';
+import { tool as text_lines } from './text-lines';
+import { tool as text_ngrams } from './text-ngrams';
+import { tool as text_paragraphs } from './text-paragraphs';
+import { tool as text_quotes } from './text-quotes';
+import { tool as text_sentences } from './text-sentences';
+import { tool as text_words } from './text-words';
+import { tool as trim_text } from './trim-text';
+import { tool as truncate_text } from './truncate-text';
+import { tool as visual_effects } from './visual-effects';
+import { tool as vowels_consonants } from './vowels-consonants';
+
 export const toolsByCategory: ToolCategory[] = [
   {
     name: 'Crypto',
@@ -218,6 +257,43 @@ export const toolsByCategory: ToolCategory[] = [
       textDiff,
       numeronymGenerator,
       asciiTextDrawer,
+      split_text,
+      join_text,
+      repeat_text,
+      reverse_text,
+      truncate_text,
+      slice_text,
+      trim_text,
+      pad_text,
+      align_text,
+      indent_text,
+      text_lines,
+      text_words,
+      text_sentences,
+      text_paragraphs,
+      find_replace,
+      extract_fragment,
+      text_cleanup,
+      text_formatting,
+      text_ngrams,
+      text_quotes,
+      visual_effects,
+      font_styles,
+      palindrome_tool,
+      fake_text,
+      morse_code,
+      shift_letters,
+      replace_letters,
+      vowels_consonants,
+      add_random,
+      symbols_tool,
+      highlight_tool,
+      change_alphabet,
+      rotate_flip,
+      letters_digits,
+      regexp_text,
+      printf_text,
+      random_text,
     ],
   },
   {

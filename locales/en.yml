@@ -489,3 +489,115 @@ tools:
   redact-pdf:
     title: Redact PDF
     description: Search for text in a PDF file and permanently redact it.
+
+  split-text:
+    title: "Split Text"
+    description: "Split text into parts using a delimiter."
+  join-text:
+    title: "Join Text"
+    description: "Join lines of text with a delimiter."
+  repeat-text:
+    title: "Repeat Text"
+    description: "Repeat text a specified number of times."
+  reverse-text:
+    title: "Reverse Text"
+    description: "Reverse the characters in your text."
+  truncate-text:
+    title: "Truncate Text"
+    description: "Truncate text to a specified length."
+  slice-text:
+    title: "Slice Text"
+    description: "Extract a portion of text by start and end positions."
+  trim-text:
+    title: "Trim Text"
+    description: "Remove leading and trailing whitespace from text."
+  pad-text:
+    title: "Pad Text"
+    description: "Left-pad or right-pad text with a character."
+  align-text:
+    title: "Align Text"
+    description: "Left-align, right-align, center, or justify text within a width."
+  indent-text:
+    title: "Indent / Unindent Text"
+    description: "Add or remove indentation from text lines."
+  text-lines:
+    title: "Text Lines"
+    description: "Manipulate text lines: sort, filter, number, add prefix/suffix, and more."
+  text-words:
+    title: "Text Words"
+    description: "Manipulate words: wrap, reverse, swap, sort, scramble, and more."
+  text-sentences:
+    title: "Text Sentences"
+    description: "Manipulate sentences: reverse, duplicate, remove, sort, randomize, filter."
+  text-paragraphs:
+    title: "Text Paragraphs"
+    description: "Manipulate paragraphs: reverse, randomize, sort, filter."
+  find-replace:
+    title: "Find and Replace"
+    description: "Find and replace text with optional regex support."
+  extract-fragment:
+    title: "Extract Text Fragment"
+    description: "Extract text between start and end markers."
+  text-cleanup:
+    title: "Text Cleanup"
+    description: "Clean text: remove extra spaces, whitespace, punctuation, diacritics, censor, anonymize."
+  text-quotes:
+    title: "Text Quotes"
+    description: "Add or remove quotes to/from text, words, or lines."
+  visual-effects:
+    title: "Visual Effects"
+    description: "Zalgo, glitch, scrolling text, marquee, zigzag, draw box around text."
+  font-styles:
+    title: "Font Styles"
+    description: "Apply font styles: underline, strikethrough, bold, italic, cursive, superscript, subscript, tiny."
+  palindrome-tool:
+    title: "Palindrome Tool"
+    description: "Create a palindrome from text or check if text is a palindrome."
+  fake-text:
+    title: "Fake Text"
+    description: "Generate lorem ipsum fake text, unfake it, or check if text is fake."
+  morse-code:
+    title: "Morse Code"
+    description: "Convert text to Morse code and Morse code to text."
+  shift-letters:
+    title: "Shift Letters"
+    description: "Increment or decrement letters in text."
+  replace-letters:
+    title: "Replace Letters"
+    description: "Replace specific letters, vowels, or consonants in text."
+  vowels-consonants:
+    title: "Vowels & Consonants"
+    description: "Duplicate or remove vowels and consonants in text."
+  add-random:
+    title: "Add Random to Text"
+    description: "Add random words, random letters, or introduce errors in text."
+  symbols-tool:
+    title: "Symbols"
+    description: "Insert, add, or remove symbols in text."
+  highlight-tool:
+    title: "Highlight Text"
+    description: "Highlight letters, words, patterns, sentences. Visualize structure."
+  change-alphabet:
+    title: "Change Alphabet"
+    description: "Replace characters from one alphabet to another."
+  text-ngrams:
+    title: "Text N-grams"
+    description: "Generate unigrams, bigrams, n-grams, and skip-grams."
+  text-formatting:
+    title: "Text Formatting"
+    description: "Line breaks, spacing, tabs, commas, columns."
+  rotate-flip:
+    title: "Rotate / Flip Text"
+    description: "Rotate text or flip it vertically."
+  letters-digits:
+    title: "Letters ↔ Digits"
+    description: "Convert between letters, digits, and number words."
+  regexp-text:
+    title: "RegExp Text"
+    description: "Generate text from pattern, extract matches, or test a pattern."
+  printf-text:
+    title: "Printf Text"
+    description: "Format text using a printf-style template (use %s)."
+  random-text:
+    title: "Random Text"
+    description: "Generate random text of specified length using a charset."
