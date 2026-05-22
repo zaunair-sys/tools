@@ -13,6 +13,30 @@ import { tool as regexTester } from './regex-tester';
 import { tool as regexMemo } from './regex-memo';
 import { tool as markdownToHtml } from './markdown-to-html';
 import { tool as pdfSignatureChecker } from './pdf-signature-checker';
+import { tool as mergePdf } from './merge-pdf';
+import { tool as splitPdf } from './split-pdf';
+import { tool as protectPdf } from './protect-pdf';
+import { tool as unlockPdf } from './unlock-pdf';
+import { tool as rotatePdf } from './rotate-pdf';
+import { tool as removePdfPages } from './remove-pdf-pages';
+import { tool as pdfOverlay } from './pdf-overlay';
+import { tool as pdfToImages } from './pdf-to-images';
+import { tool as extractPdfImages } from './extract-pdf-images';
+import { tool as webpageToPdf } from './webpage-to-pdf';
+import { tool as pdfConverter } from './pdf-converter';
+import { tool as pdfOcr } from './pdf-ocr';
+import { tool as extractPdfPages } from './extract-pdf-pages';
+import { tool as rearrangePdfPages } from './rearrange-pdf-pages';
+import { tool as imagesToPdf } from './images-to-pdf';
+import { tool as createPdf } from './create-pdf';
+import { tool as addWatermark } from './add-watermark';
+import { tool as addPageNumbers } from './add-page-numbers';
+import { tool as compressPdf } from './compress-pdf';
+import { tool as editPdf } from './edit-pdf';
+import { tool as signPdf } from './sign-pdf';
+import { tool as comparePdfs } from './compare-pdfs';
+import { tool as webOptimizePdf } from './web-optimize-pdf';
+import { tool as redactPdf } from './redact-pdf';
 import { tool as numeronymGenerator } from './numeronym-generator';
 import { tool as macAddressGenerator } from './mac-address-generator';
 import { tool as textToBinary } from './text-to-binary';
@@ -91,7 +115,17 @@ import { tool as yamlViewer } from './yaml-viewer';
 export const toolsByCategory: ToolCategory[] = [
   {
     name: 'Crypto',
-    components: [tokenGenerator, hashText, bcrypt, uuidGenerator, ulidGenerator, cypher, bip39, hmacGenerator, rsaKeyPairGenerator, passwordStrengthAnalyser, pdfSignatureChecker],
+    components: [tokenGenerator, hashText, bcrypt, uuidGenerator, ulidGenerator, cypher, bip39, hmacGenerator, rsaKeyPairGenerator, passwordStrengthAnalyser],
+  },
+  {
+    name: 'PDF',
+    components: [
+      pdfSignatureChecker, mergePdf, splitPdf, protectPdf, unlockPdf, rotatePdf,
+      removePdfPages, extractPdfPages, rearrangePdfPages, imagesToPdf, createPdf,
+      addWatermark, addPageNumbers, pdfOverlay, pdfToImages, extractPdfImages,
+      webpageToPdf, pdfConverter, pdfOcr, compressPdf, editPdf, signPdf,
+      comparePdfs, webOptimizePdf, redactPdf,
+    ],
   },
   {
     name: 'Converter',
