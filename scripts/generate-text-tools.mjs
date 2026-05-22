@@ -396,6 +396,8 @@ const output = computed(() => {\n`;
 const { copy } = useCopy({ source: output, text: 'Result copied to the clipboard' });
 <\/script>\n\n`;
 
+  const LABEL_PROPS = 'label-position="left" label-width="120px" label-align="right"';
+
   // Template
   script += `<template>
   <c-card>
@@ -406,33 +408,29 @@ const { copy } = useCopy({ source: output, text: 'Result copied to the clipboard
       const label = o.label || o.id.replace(/-/g, ' ');
       return `{ label: '${label}', value: '${o.id}' }`;
     }).join(', ');
-    script += `      <c-select v-model:value="selectedOp" :options="[${optsStr}]" label="Operation:" label-width="100px" searchable />\n`;
+    script += `      <c-select v-model:value="selectedOp" :options="[${optsStr}]" label="Operation:" ${LABEL_PROPS} searchable />\n`;
   }
 
-  script += `      <c-input-text v-model:value="inputText" multiline autosize raw-text label="Input:" placeholder="Enter your text here..." />\n`;
+  script += `      <c-input-text v-model:value="inputText" multiline autosize raw-text label="Input:" placeholder="Enter your text here..." ${LABEL_PROPS} />\n`;
 
   for (const [, p] of allParams) {
     if (p.t === 'sel') {
       const optsStr = (p.opts || []).map(o => `{ label: '${o.l}', value: '${o.v}' }`).join(', ');
-      script += `      <c-select v-model:value="${p.k}" :options="[${optsStr}]" label="${p.l}:" label-width="120px" />\n`;
+      script += `      <c-select v-model:value="${p.k}" :options="[${optsStr}]" label="${p.l}:" ${LABEL_PROPS} />\n`;
     } else if (p.t === 'sw') {
-      script += `      <div flex items-center gap-2><c-label>${p.l}:</c-label><n-switch v-model:value="${p.k}" /></div>\n`;
+      script += `      <c-label label="${p.l}:" ${LABEL_PROPS}><n-switch v-model:value="${p.k}" /></c-label>\n`;
     } else {
-      script += `      <c-input-text v-model:value="${p.k}" label="${p.l}:" label-width="120px" />\n`;
+      script += `      <c-input-text v-model:value="${p.k}" label="${p.l}:" ${LABEL_PROPS} />\n`;
     }
   }
 
-  script += `      <c-input-text :value="output" multiline readonly autosize monospace label="Output:" placeholder="Result will appear here..." />
+  script += `      <c-input-text :value="output" multiline readonly autosize monospace label="Output:" placeholder="Result will appear here..." ${LABEL_PROPS} />
       <div flex justify-center>
         <c-button :disabled="output.length === 0" @click="copy()">Copy result</c-button>
       </div>
     </div>
   </c-card>
-</template>
-
-<style scoped lang="less">
-.c-label { display: inline-flex; align-items: center; flex-shrink: 0; }
-</style>`;
+</template>\n`;
 
   // Write files
   const indexContent = `import { AbcRound } from '@vicons/material';
