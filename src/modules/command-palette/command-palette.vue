@@ -4,40 +4,33 @@ import _ from 'lodash';
 import { useCommandPaletteStore } from './command-palette.store';
 import type { PaletteOption } from './command-palette.types';
 
-const isModalOpen = ref(false);
 const inputRef = ref();
 const router = useRouter();
 const isMac = computed(() => window.navigator.userAgent.toLowerCase().includes('mac'));
 
 const commandPaletteStore = useCommandPaletteStore();
-const { searchPrompt, filteredSearchResult } = storeToRefs(commandPaletteStore);
+const { searchPrompt, filteredSearchResult, isOpen } = storeToRefs(commandPaletteStore);
 
 const keys = useMagicKeys({
   passive: false,
   onEventFired(e) {
-    if (e.ctrlKey && e.key === 'k' && e.type === 'keydown') {
-      e.preventDefault();
-    }
-
-    if (e.metaKey && e.key === 'k' && e.type === 'keydown') {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k' && e.type === 'keydown') {
       e.preventDefault();
     }
   },
 });
 
-whenever(isModalOpen, () => inputRef.value?.focus());
-
+whenever(isOpen, () => inputRef.value?.focus());
 whenever(keys.ctrl_k, open);
 whenever(keys.meta_k, open);
 whenever(keys.escape, close);
 
 function open() {
-  return isModalOpen.value = true;
+  commandPaletteStore.openPalette();
 }
 
 function close() {
-  isModalOpen.value = false;
-  searchPrompt.value = '';
+  commandPaletteStore.closePalette();
 }
 
 const selectedOptionIndex = ref(0);
@@ -77,6 +70,10 @@ function getOptionIndex(option: PaletteOption) {
 }
 
 function activateOption(option: PaletteOption) {
+  if (!option) {
+    return;
+  }
+
   const { closeOnSelect } = option;
 
   if (option.action) {
@@ -112,43 +109,103 @@ function activateOption(option: PaletteOption) {
 
 <template>
   <div flex-1>
-    <c-button w-full important:justify-start @click="isModalOpen = true">
-      <span flex items-center gap-3 op-40>
+    <button class="palette-trigger" type="button" @click="open">
+      <icon-mdi-search class="palette-trigger-icon" />
+      <span class="palette-trigger-label">{{ $t('search.label') }} tools, commands...</span>
+      <kbd class="palette-kbd">{{ isMac ? '⌘' : 'Ctrl' }} K</kbd>
+    </button>
 
-        <icon-mdi-search />
-        {{ $t('search.label') }}
-
-        <span hidden flex-1 border border-current border-op-40 rounded border-solid px-5px py-3px sm:inline>
-          {{ isMac ? 'Cmd' : 'Ctrl' }}&nbsp;+&nbsp;K
-        </span>
-      </span>
-    </c-button>
-
-    <c-modal v-model:open="isModalOpen" class="palette-modal" shadow-xl important:max-w-650px important:pa-12px @keydown="handleKeydown">
+    <c-modal v-model:open="isOpen" class="palette-modal" shadow-xl important:max-w-650px important:pa-12px @keydown="handleKeydown">
       <c-input-text ref="inputRef" v-model:value="searchPrompt" raw-text placeholder="Type to search a tool or a command..." autofocus clearable />
 
-      <div v-for="(options, category) in filteredSearchResult" :key="category">
-        <div ml-3 mt-3 text-sm font-bold text-primary op-60>
+      <div v-for="(options, category) in filteredSearchResult" :key="category" class="palette-group">
+        <div class="palette-group-title">
           {{ category }}
         </div>
-        <command-palette-option v-for="option in options" :key="option.name" :option="option" :selected="selectedOptionIndex === getOptionIndex(option)" @activated="activateOption" />
+        <command-palette-option
+          v-for="option in options"
+          :key="option.name"
+          :option="option"
+          :selected="selectedOptionIndex === getOptionIndex(option)"
+          @activated="activateOption"
+        />
       </div>
     </c-modal>
   </div>
 </template>
 
 <style scoped lang="less">
+.palette-trigger {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 40px;
+  padding: 0 10px 0 14px;
+  border: 1px solid var(--app-border);
+  border-radius: 999px;
+  background-color: var(--app-surface);
+  color: var(--app-text-muted);
+  cursor: pointer;
+  text-align: left;
+  font-size: 13px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+
+  &:hover {
+    border-color: var(--app-primary);
+    box-shadow: var(--app-shadow-sm);
+  }
+
+  .palette-trigger-icon {
+    flex: none;
+    font-size: 18px;
+  }
+
+  .palette-trigger-label {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .palette-kbd {
+    flex: none;
+    padding: 3px 8px;
+    border: 1px solid var(--app-border);
+    border-radius: 6px;
+    background-color: var(--app-surface-2);
+    color: var(--app-text-muted);
+    font-family: inherit;
+    font-size: 11px;
+    line-height: 1.2;
+  }
+}
+
 .c-input-text {
   font-size: 18px;
 
   ::v-deep(.input-wrapper) {
-      padding: 4px;
-      padding-left: 18px;
+    padding: 4px;
+    padding-left: 18px;
   }
+}
+
+.palette-group {
+  margin-top: 12px;
+}
+
+.palette-group-title {
+  margin: 12px 12px 4px;
+  color: var(--app-primary);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
 .c-modal--overlay {
   align-items: flex-start !important;
-  padding-top: 80px;
+  padding-top: 90px;
 }
 </style>

@@ -1,3 +1,5 @@
+import type { Component } from 'vue';
+import { Puzzle } from '@vicons/tabler';
 import { tool as base64FileConverter } from './base64-file-converter';
 import { tool as base64StringConverter } from './base64-string-converter';
 import { tool as basicAuthGenerator } from './basic-auth-generator';
@@ -104,7 +106,8 @@ import { tool as svgPlaceholderGenerator } from './svg-placeholder-generator';
 import { tool as temperatureConverter } from './temperature-converter';
 import { tool as textStatistics } from './text-statistics';
 import { tool as tokenGenerator } from './token-generator';
-import type { ToolCategory } from './tools.types';
+import { allinonekitCatalog } from './allinonekit/catalog';
+import type { ToolCategory, ToolWithCategory } from './tools.types';
 import { tool as urlEncoder } from './url-encoder';
 import { tool as urlParser } from './url-parser';
 import { tool as uuidGenerator } from './uuid-generator';
@@ -151,13 +154,13 @@ import { tool as truncate_text } from './truncate-text';
 import { tool as visual_effects } from './visual-effects';
 import { tool as vowels_consonants } from './vowels-consonants';
 
-export const toolsByCategory: ToolCategory[] = [
+const baseToolsByCategory: ToolCategory[] = [
   {
     name: 'Crypto',
     components: [tokenGenerator, hashText, bcrypt, uuidGenerator, ulidGenerator, cypher, bip39, hmacGenerator, rsaKeyPairGenerator, passwordStrengthAnalyser],
   },
   {
-    name: 'PDF',
+    name: 'PDF Tools',
     components: [
       pdfSignatureChecker, mergePdf, splitPdf, protectPdf, unlockPdf, rotatePdf,
       removePdfPages, extractPdfPages, rearrangePdfPages, imagesToPdf, createPdf,
@@ -302,6 +305,106 @@ export const toolsByCategory: ToolCategory[] = [
   },
 ];
 
+const allBaseTools = baseToolsByCategory.flatMap(({ components }) => components);
+
+const nativeCatalogComponents: Record<string, () => Promise<Component>> = {
+  '/audio-converter': () => import('./allinonekit/media-tool-page.vue'),
+  '/image-converter': () => import('./allinonekit/media-tool-page.vue'),
+  '/video-converter': () => import('./allinonekit/media-tool-page.vue'),
+  '/video-to-image-converter': () => import('./allinonekit/media-tool-page.vue'),
+  '/email-qrcode': () => import('./allinonekit/qr-variant-tool-page.vue'),
+  '/link-qrcode': () => import('./allinonekit/qr-variant-tool-page.vue'),
+  '/sms-qrcode': () => import('./allinonekit/qr-variant-tool-page.vue'),
+  '/text-qrcode': () => import('./allinonekit/qr-variant-tool-page.vue'),
+  '/vcard-qrcode': () => import('./allinonekit/qr-variant-tool-page.vue'),
+  '/whatsapp-qrcode': () => import('./allinonekit/qr-variant-tool-page.vue'),
+  '/wifi-qrcode': () => import('./allinonekit/qr-variant-tool-page.vue'),
+  '/draw-signature': () => import('./allinonekit/signature-tool-page.vue'),
+  '/calculator/age-calculator': () => import('./allinonekit/calculator-tool-page.vue'),
+  '/calculator/bmi-calculator': () => import('./allinonekit/calculator-tool-page.vue'),
+  '/calculator/body-fat-calculator': () => import('./allinonekit/calculator-tool-page.vue'),
+  '/calculator/calories-calculator': () => import('./allinonekit/calculator-tool-page.vue'),
+  '/calculator/electricity-calculator': () => import('./allinonekit/calculator-tool-page.vue'),
+  '/calculator/length-calculator': () => import('./allinonekit/calculator-tool-page.vue'),
+  '/calculator/loan-calculator': () => import('./allinonekit/calculator-tool-page.vue'),
+  '/calculator/mortgage-calculator': () => import('./allinonekit/calculator-tool-page.vue'),
+  '/calculator/ovulation-calculator': () => import('./allinonekit/calculator-tool-page.vue'),
+  '/calculator/patio-calculator': () => import('./allinonekit/calculator-tool-page.vue'),
+  '/calculator/paypal-fee-calculator': () => import('./allinonekit/calculator-tool-page.vue'),
+  '/calculator/sales-tax-calculator': () => import('./allinonekit/calculator-tool-page.vue'),
+  '/calculator/speed-calculator': () => import('./allinonekit/calculator-tool-page.vue'),
+  '/calculator/stripe-fee-calculator': () => import('./allinonekit/calculator-tool-page.vue'),
+  '/calculator/tile-calculator': () => import('./allinonekit/calculator-tool-page.vue'),
+  '/calculator/time-calculator': () => import('./allinonekit/calculator-tool-page.vue'),
+  '/calculator/vat-calculator': () => import('./allinonekit/calculator-tool-page.vue'),
+  '/calculator/volume-calculator': () => import('./allinonekit/calculator-tool-page.vue'),
+  '/calculator/weight-calculator': () => import('./allinonekit/calculator-tool-page.vue'),
+  '/password-generator': () => import('./allinonekit/password-generator-tool-page.vue'),
+  '/text-tools/bionic-reading-converter': () => import('./allinonekit/bionic-reading-tool-page.vue'),
+  '/cpp-compiler': () => import('./allinonekit/compiler-tool-page.vue'),
+  '/javascript-compiler': () => import('./allinonekit/compiler-tool-page.vue'),
+  '/python-compiler': () => import('./allinonekit/compiler-tool-page.vue'),
+  '/youtube-tag-generator': () => import('./allinonekit/youtube-tag-tool-page.vue'),
+};
+
+const claimedPaths = new Set<string>();
+
+const catalogTools: ToolWithCategory[] = allinonekitCatalog.map((entry) => {
+  const baseTool = entry.toolPath ? allBaseTools.find(tool => tool.path === entry.toolPath) : undefined;
+  const redirectFrom = baseTool && baseTool.path !== entry.href && !claimedPaths.has(baseTool.path)
+    ? [baseTool.path]
+    : [];
+
+  if (baseTool) {
+    claimedPaths.add(baseTool.path);
+  }
+
+  return {
+    name: entry.label,
+    path: entry.href,
+    description: entry.description,
+    keywords: [...new Set([entry.label.toLowerCase(), entry.category.toLowerCase(), ...(baseTool?.keywords ?? [])])],
+    component: nativeCatalogComponents[entry.href] ?? baseTool?.component ?? (() => import('./allinonekit/catalog-tool-page.vue')),
+    icon: baseTool?.icon ?? Puzzle,
+    redirectFrom,
+    isNew: false,
+    category: entry.category,
+  };
+});
+
+const catalogCategories = allinonekitCatalog.reduce<ToolCategory[]>((categories, entry) => {
+  let category = categories.find(({ name }) => name === entry.category);
+
+  if (!category) {
+    category = { name: entry.category, components: [] };
+    categories.push(category);
+  }
+
+  category.components.push(catalogTools.find(tool => tool.path === entry.href)!);
+  return categories;
+}, []);
+
+const baseCategories = baseToolsByCategory
+  .map(({ name, components }) => ({
+    name,
+    components: components.filter(tool => !claimedPaths.has(tool.path)),
+  }))
+  .filter(({ components }) => components.length > 0);
+
+const mergedCategories = [...catalogCategories, ...baseCategories].reduce<ToolCategory[]>((categories, category) => {
+  const existing = categories.find(({ name }) => name.toLowerCase() === category.name.toLowerCase());
+
+  if (existing) {
+    existing.components.push(...category.components);
+  }
+  else {
+    categories.push({ ...category, components: [...category.components] });
+  }
+
+  return categories;
+}, []);
+
+export const toolsByCategory: ToolCategory[] = mergedCategories;
 export const tools = toolsByCategory.flatMap(({ components }) => components);
 export const toolsWithCategory = toolsByCategory.flatMap(({ components, name }) =>
   components.map(tool => ({ category: name, ...tool })),

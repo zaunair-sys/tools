@@ -52,10 +52,12 @@ const tooltipText = computed(() => isJustCopied.value ? 'Copied!' : copyMessage.
           <n-code :code="value" :language="language" :trim="false" data-test-id="area-content" />
         </n-config-provider>
       </n-scrollbar>
-      <div absolute right-10px top-10px>
+      <div class="code-toolbar">
+        <span v-if="language && language !== 'txt'" class="language-badge">{{ language }}</span>
         <c-tooltip v-if="value" :tooltip="tooltipText" position="left">
-          <c-button circle important:h-10 important:w-10 @click="copy()">
-            <n-icon size="22" :component="Copy" />
+          <c-button circle class="code-copy-button" :class="{ copied: isJustCopied }" @click="copy()">
+            <icon-mdi-check v-if="isJustCopied" class="text-20px" />
+            <n-icon v-else size="20" :component="Copy" />
           </c-button>
         </c-tooltip>
       </div>
@@ -72,5 +74,44 @@ const tooltipText = computed(() => isJustCopied.value ? 'Copied!' : copyMessage.
 ::v-deep(.n-scrollbar) {
   padding-bottom: 10px;
   margin-bottom: -10px;
+}
+
+.code-toolbar {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.language-badge {
+  padding: 3px 8px;
+  border: 1px solid var(--app-border);
+  border-radius: 999px;
+  background-color: var(--app-surface-2);
+  color: var(--app-text-muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.code-copy-button {
+  border: 1px solid var(--app-border);
+  background-color: var(--app-surface);
+  box-shadow: var(--app-shadow-sm);
+  color: var(--app-text-muted);
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+
+  &:hover {
+    border-color: var(--app-primary);
+    color: var(--app-primary);
+  }
+
+  &.copied {
+    color: #059669;
+    border-color: #059669;
+  }
 }
 </style>

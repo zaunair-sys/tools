@@ -9,15 +9,15 @@ const variantTheme = computed(() => theme.value[type.value]);
 </script>
 
 <template>
-  <div class="c-alert" flex items-center b-rd-4px pa-5>
-    <div class="c-alert--icon" mr-4 text-40px op-60>
+  <div class="c-alert" flex items-center pa-4>
+    <div class="c-alert--icon" mr-3 text-32px>
       <slot name="icon">
         <component :is="variantTheme.icon" />
       </slot>
     </div>
 
     <div class="c-alert--content">
-      <div v-if="title" class="c-alert--title" text-15px fw-600>
+      <div v-if="title" class="c-alert--title" text-14px fw-700>
         {{ title }}
       </div>
       <slot />
@@ -28,8 +28,20 @@ const variantTheme = computed(() => theme.value[type.value]);
 <style lang="less" scoped>
 .c-alert {
   background-color: v-bind('variantTheme.backgroundColor');
+  border: 1px solid v-bind('variantTheme.borderColor');
+  border-left: 3px solid v-bind('variantTheme.borderColor');
+  border-radius: 12px;
   color: v-bind('variantTheme.textColor');
   font-size: inherit;
-  line-height: 20px;
+  line-height: 1.6;
+  padding-left: 16px;
+
+  .c-alert--icon {
+    opacity: 0.9;
+  }
+
+  .c-alert--title {
+    margin-bottom: 2px;
+  }
 }
 </style>

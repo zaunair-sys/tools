@@ -7,12 +7,13 @@ const siderPosition = computed(() => (isSmallScreen.value ? 'absolute' : 'static
 </script>
 
 <template>
-  <n-layout has-sider>
+  <n-layout class="app-shell" has-sider>
     <n-layout-sider
+      class="app-sider"
       bordered
       collapse-mode="width"
       :collapsed-width="0"
-      :width="240"
+      :width="264"
       :collapsed="isMenuCollapsed"
       :show-trigger="false"
       :native-scrollbar="false"
@@ -20,32 +21,74 @@ const siderPosition = computed(() => (isSmallScreen.value ? 'absolute' : 'static
     >
       <slot name="sider" />
     </n-layout-sider>
-    <n-layout class="content">
-      <slot name="content" />
+    <n-layout class="app-main" :native-scrollbar="false">
+      <header v-if="$slots.header" class="app-header">
+        <slot name="header" />
+      </header>
+      <main id="main-content" class="app-content">
+        <slot />
+      </main>
       <div v-show="isSmallScreen && !isMenuCollapsed" class="overlay" @click="isMenuCollapsed = true" />
     </n-layout>
   </n-layout>
 </template>
 
 <style lang="less" scoped>
-.overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-color: #00000080;
-  cursor: pointer;
+.app-shell,
+.n-layout {
+  height: 100vh;
 }
 
-.content {
-  // background-color: #f1f5f9;
+.app-sider {
+  z-index: 30;
+  box-shadow: 1px 0 0 var(--app-border);
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(2px);
+  cursor: pointer;
+  z-index: 25;
+}
+
+.app-main {
+  background-color: var(--app-bg);
+
   ::v-deep(.n-layout-scroll-container) {
-    padding: 26px;
+    display: flex;
+    flex-direction: column;
   }
 }
 
-.n-layout {
-  height: 100vh;
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  flex: none;
+  padding: 12px 28px;
+  background-color: var(--app-header-bg);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border-bottom: 1px solid var(--app-border);
+}
+
+.app-content {
+  flex: 1;
+  width: 100%;
+  max-width: 1680px;
+  margin: 0 auto;
+  padding: 28px;
+}
+
+@media (max-width: 700px) {
+  .app-header {
+    padding: 10px 14px;
+  }
+
+  .app-content {
+    padding: 18px 14px 32px;
+  }
 }
 </style>

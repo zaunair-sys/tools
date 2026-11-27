@@ -17,7 +17,8 @@ const { label, labelAlign, labelFor, labelPosition, labelWidth } = toRefs(props)
   >
     <label
       v-if="label" :for="labelFor" :style="{ flex: `0 0 ${labelWidth}` }"
-      mb-5px
+      class="c-label"
+      mb-6px
       pr-12px
       :class="{
         'text-left': labelAlign === 'left',
@@ -30,3 +31,12 @@ const { label, labelAlign, labelFor, labelPosition, labelWidth } = toRefs(props)
     <slot />
   </div>
 </template>
+
+<style lang="less" scoped>
+.c-label {
+  color: var(--app-text);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+</style>

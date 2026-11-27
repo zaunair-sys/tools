@@ -16,6 +16,16 @@ export const useCommandPaletteStore = defineStore('command-palette', () => {
   const styleStore = useStyleStore();
   const router = useRouter();
   const searchPrompt = ref('');
+  const isOpen = ref(false);
+
+  function openPalette() {
+    isOpen.value = true;
+  }
+
+  function closePalette() {
+    isOpen.value = false;
+    searchPrompt.value = '';
+  }
 
   const toolsOptions = toolStore.tools.map(tool => ({
     ...tool,
@@ -87,5 +97,8 @@ export const useCommandPaletteStore = defineStore('command-palette', () => {
   return {
     filteredSearchResult,
     searchPrompt,
+    isOpen,
+    openPalette,
+    closePalette,
   };
 });

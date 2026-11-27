@@ -89,6 +89,7 @@
     "pdfjs-dist": "^5.7.284",
     "pinia": "^2.0.34",
     "plausible-tracker": "^0.3.8",
+    "qr-code-styling": "^1.9.2",
     "qrcode": "^1.5.1",
     "randexp": "^0.5.3",
     "sql-formatter": "^13.0.0",

@@ -239,10 +239,13 @@ defineExpose({
   }
 
   & > .label {
-    margin-bottom: 5px;
+    margin-bottom: 6px;
     flex: 0 0 v-bind('labelWidth');
     text-align: v-bind('labelAlign');
     padding-right: 12px;
+    color: v-bind('appTheme.text.baseColor');
+    font-size: 12.5px;
+    font-weight: 600;
   }
 
   .feedback-wrapper {
@@ -253,12 +256,14 @@ defineExpose({
     display: flex;
     flex-direction: row;
     align-items: center;
+    min-height: 40px;
     background-color: v-bind('theme.backgroundColor');
     color: transparent;
-    border: 1px solid v-bind('theme.borderColor');
-    border-radius: 4px;
-    padding: 0 4px 0 12px;
-    transition: border-color 0.2s ease-in-out;
+    border: 1.5px solid v-bind('theme.borderColor');
+    border-radius: 11px;
+    box-shadow: inset 0 1px 1px rgba(15, 23, 42, 0.04);
+    padding: 0 4px 0 14px;
+    transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out, background-color 0.2s ease-in-out;
 
     .multiline& {
       resize: vertical;
@@ -295,6 +300,8 @@ defineExpose({
       box-shadow: none;
       border: none;
       color: v-bind('appTheme.text.baseColor');
+      font-size: 13.5px;
+      font-weight: 500;
 
       &::placeholder {
         color: v-bind('appTheme.text.mutedColor');
@@ -307,7 +314,7 @@ defineExpose({
 
     &:focus-within {
       border-color: v-bind('appTheme.primary.color');
-
+      box-shadow: 0 0 0 4px v-bind('appTheme.primary.colorFaded'), inset 0 1px 1px rgba(15, 23, 42, 0.04);
       background-color: v-bind('theme.focus.backgroundColor');
     }
   }

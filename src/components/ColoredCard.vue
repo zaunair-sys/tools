@@ -22,34 +22,52 @@ const { icon, title } = toRefs(props);
 
 <style lang="less" scoped>
 .colored-card {
-  background: rgb(37, 99, 108);
-  background: linear-gradient(48deg, rgba(37, 99, 108, 1) 0%, rgba(59, 149, 111, 1) 60%, rgba(20, 160, 88, 1) 100%);
-  color: #fff;
+  position: relative;
+  overflow: hidden;
   border: none;
+  border-radius: 14px;
+  background: linear-gradient(125deg, #3730a3 0%, #4f46e5 48%, #0891b2 120%);
+  color: #fff;
+  box-shadow: 0 16px 36px -18px rgba(79, 70, 229, 0.75);
+
+  &::before {
+    content: '';
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    right: -60px;
+    top: -80px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+    filter: blur(2px);
+  }
 
   .icon {
-    opacity: 0.7;
+    position: relative;
+    opacity: 0.9;
   }
 
   .title {
+    position: relative;
     color: #fff;
-
-    margin: 5px 0;
+    margin: 6px 0;
+    font-weight: 650;
   }
 
   .description {
-    opacity: 0.8;
-
+    position: relative;
+    opacity: 0.9;
     margin: 5px 0;
+    line-height: 1.6;
 
     ::v-deep(a) {
-      color: inherit;
+      color: #fff;
       text-decoration: underline;
-      font-weight: bold;
-      transition: color ease 0.2s;
+      text-underline-offset: 2px;
+      font-weight: 700;
 
       &:hover {
-        color: rgb(20, 20, 20);
+        opacity: 0.8;
       }
     }
   }

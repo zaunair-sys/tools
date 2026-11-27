@@ -151,7 +151,7 @@ function onSearchInput() {
       >
         <div flex-1 truncate>
           <slot name="displayed-value">
-            <input v-if="searchable && isOpen" ref="searchInputRef" v-model="searchQuery" type="text" placeholder="Search..." class="search-input" w-full lh-normal color-current @input="onSearchInput">
+            <input v-if="searchable && isOpen" ref="searchInputRef" v-model="searchQuery" type="text" placeholder="Search..." class="search-input" w-full color-current lh-normal @input="onSearchInput">
             <span v-else-if="selectedOption" lh-normal>
               {{ selectedOption.label }}
             </span>
@@ -205,37 +205,58 @@ function onSearchInput() {
 
   .c-select-input {
     background-color: v-bind('theme.backgroundColor');
-    border: 1px solid v-bind('theme.borderColor');
-    border-radius: 4px;
-    padding: 0 12px;
+    border: 1.5px solid v-bind('theme.borderColor');
+    border-radius: 11px;
+    box-shadow: inset 0 1px 1px rgba(15, 23, 42, 0.04);
+    padding: 0 14px;
     font-family: inherit;
     font-size: v-bind('size.fontSize');
+    font-weight: 500;
     height: v-bind('size.height');
-    transition: border-color 0.2s ease-in-out;
+    transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out, background-color 0.2s ease-in-out;
+
+    &:hover {
+      border-color: v-bind('appTheme.primary.color');
+    }
+
+    &:focus-visible, &.is-open {
+      border-color: v-bind('appTheme.primary.color');
+      box-shadow: 0 0 0 4px v-bind('appTheme.primary.colorFaded'), inset 0 1px 1px rgba(15, 23, 42, 0.04);
+    }
 
     .placeholder, .chevron {
       color: v-bind('appTheme.text.mutedColor');
     }
+
+    .chevron {
+      transition: transform 0.2s ease;
+    }
+  }
+
+  .c-select-input.is-open .chevron {
+    transform: rotate(180deg);
   }
 
   .c-select-dropdown {
     background-color: v-bind('theme.backgroundColor');
-    border-radius: 4px;
-    // box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
+    border: 1px solid v-bind('theme.borderColor');
+    border-radius: 12px;
     box-shadow: v-bind('theme.dropdownShadow');
     font-family: inherit;
     font-size: inherit;
-    line-height: 1;
+    line-height: 1.4;
     padding: 6px;
 
     .c-select-dropdown-option{
-      border-radius: 4px;
-      padding: 8px 12px;
+      border-radius: 8px;
+      padding: 9px 12px;
       background-color: transparent;
-      transition: background-color 0.2s ease-in-out;
+      transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out;
 
       &.active {
         color: v-bind('theme.option.active.textColor');
+        font-weight: 600;
+        background-color: v-bind('appTheme.primary.colorFaded');
       }
 
       &:hover, &.hover {

@@ -5,8 +5,66 @@ import _ from 'lodash';
 import type { Tool, ToolCategory, ToolWithCategory } from './tools.types';
 import { toolsWithCategory } from './index';
 
+const acronymMap: Record<string, string> = {
+  api: 'API',
+  ascii: 'ASCII',
+  bmi: 'BMI',
+  cpp: 'C++',
+  css: 'CSS',
+  csv: 'CSV',
+  javascript: 'JavaScript',
+  html: 'HTML',
+  http: 'HTTP',
+  https: 'HTTPS',
+  iban: 'IBAN',
+  id: 'ID',
+  ip: 'IP',
+  json: 'JSON',
+  jwt: 'JWT',
+  pdf: 'PDF',
+  qr: 'QR',
+  qrcode: 'QR Code',
+  regex: 'Regex',
+  rss: 'RSS',
+  sms: 'SMS',
+  sql: 'SQL',
+  typescript: 'TypeScript',
+  url: 'URL',
+  uuid: 'UUID',
+  vcard: 'vCard',
+  wifi: 'WiFi',
+  xml: 'XML',
+  yaml: 'YAML',
+};
+
+const lowercaseWords = new Set(['to', 'of', 'and', 'in', 'for', 'from', 'with']);
+
+export function formatToolName(value: string) {
+  return value
+    .replace(/[-_/]+/g, ' ')
+    .replace(/([a-z0-9])([A-Z])/g, '$1 $2')
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((word, index) => {
+      const key = word.toLowerCase();
+
+      if (acronymMap[key]) {
+        return acronymMap[key];
+      }
+
+      if (index > 0 && lowercaseWords.has(key)) {
+        return key;
+      }
+
+      return `${word.charAt(0).toUpperCase()}${word.slice(1)}`;
+    })
+    .join(' ');
+}
+
 export const useToolStore = defineStore('tools', () => {
   const favoriteToolsName = useStorage('favoriteToolsName', []) as Ref<string[]>;
+  const recentToolPaths = useStorage('recentToolPaths', []) as Ref<string[]>;
   const { t } = useI18n();
 
   const tools = computed<ToolWithCategory[]>(() => toolsWithCategory.map((tool) => {
@@ -15,7 +73,7 @@ export const useToolStore = defineStore('tools', () => {
     return ({
       ...tool,
       path: tool.path,
-      name: t(`tools.${toolI18nKey}.title`, tool.name),
+      name: formatToolName(t(`tools.${toolI18nKey}.title`, tool.name)),
       description: t(`tools.${toolI18nKey}.description`, tool.description),
       category: t(`tools.categories.${tool.category.toLowerCase()}`, tool.category),
     });
@@ -38,11 +96,29 @@ export const useToolStore = defineStore('tools', () => {
       .filter(Boolean) as ToolWithCategory[]; // cast because .filter(Boolean) does not remove undefined from type
   });
 
+  const recentTools = computed(() => {
+    return recentToolPaths.value
+      .map(path => tools.value.find(tool => tool.path === path))
+      .filter(Boolean) as ToolWithCategory[];
+  });
+
   return {
     tools,
     favoriteTools,
+    recentTools,
     toolsByCategory,
     newTools: computed(() => tools.value.filter(({ isNew }) => isNew)),
+
+    recordToolVisit({ tool }: { tool: MaybeRef<Tool> }) {
+      const path = get(tool).path;
+      if (path) {
+        recentToolPaths.value = [path, ...recentToolPaths.value.filter(p => p !== path)].slice(0, 8);
+      }
+    },
+
+    clearRecentTools() {
+      recentToolPaths.value = [];
+    },
 
     addToolToFavorites({ tool }: { tool: MaybeRef<Tool> }) {
       const toolPath = get(tool).path;

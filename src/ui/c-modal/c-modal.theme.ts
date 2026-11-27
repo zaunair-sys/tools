@@ -3,9 +3,9 @@ import { appThemes } from '../theme/themes';
 
 export const { useTheme } = defineThemes({
   dark: {
-    background: appThemes.dark.background,
+    background: appThemes.dark.surface,
   },
   light: {
-    background: appThemes.light.background,
+    background: appThemes.light.surface,
   },
 });

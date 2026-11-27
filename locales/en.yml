@@ -5,6 +5,31 @@ home:
     allTools: 'All the tools'
     favoritesDndToolTip: 'Drag and drop to reorder favorites'
   subtitle: 'Handy tools for developers'
+  browse: 'Browse tools'
+  workspace: 'Workspace'
+  tools: 'tools'
+  all: 'All tools'
+  new: 'New'
+  hero:
+    titleLine1: 'Every tool you need.'
+    titleLine2: 'Right at your fingertips.'
+    subtitle: 'Fast, private utilities for developers and IT professionals. No sign-up, no tracking, just tools that work — right in your browser.'
+    explore: 'Explore all tools'
+    learnMore: 'Learn more'
+    windowTitle: 'base64-string-converter'
+    windowFooter: 'Ready · Runs in your browser'
+    instant: 'Instant results'
+    local: 'Runs locally'
+    private: 'Privacy first'
+    opensource: 'Open source'
+    categories: 'categories'
+  explore:
+    title: 'Explore the toolbox'
+  recent: 'Recently used'
+  clear: Clear
+  filterTools: 'Filter tools...'
+  clearFilter: 'Clear filter'
+  noToolsFound: 'No tools found'
   toggleMenu: 'Toggle menu'
   home: Home
   uiLib: 'UI Lib'
@@ -55,6 +80,8 @@ favoriteButton:
   add: 'Add to favorites'
 toolCard:
   new: New
+tool:
+  related: 'Related tools'
 search:
   label: Search
 tools:
@@ -71,6 +98,17 @@ tools:
     text: Text
     data: Data
     pdf: PDF
+    ai tools: AI Tools
+    multimedia: Multimedia
+    qr code: QR Code
+    signature generators: Signature generators
+    calculator: Calculator
+    color picker: Color picker
+    password generator: Password generator
+    text tools: Text tools
+    compiler: Compiler
+    seo tools: SEO Tools
+    pdf tools: PDF Tools
 
   password-strength-analyser:
     title: Password strength analyser
@@ -601,3 +639,195 @@ tools:
   random-text:
     title: "Random Text"
     description: "Generate random text of specified length using a charset."
+  audio-converter:
+    title: "audio convertor"
+    description: "Convert Audio in multiple Formate"
+  image-converter:
+    title: "image convertor"
+    description: "Convert Images in multiple Formate"
+  video-converter:
+    title: "video convertor"
+    description: "Convert Video in multiple Formate"
+  video-to-image-converter:
+    title: "video to image convertor"
+    description: "Convert Video in Images"
+  email-qrcode:
+    title: "email qrcode"
+    description: "Convert your texts into Bionic Reading mode to read them faster than before"
+  link-qrcode:
+    title: "link qrcode"
+    description: "Convert your text or string to uppercase, lowercase, title case & sentence case"
+  sms-qrcode:
+    title: "sms qrcode"
+    description: "Enter binary code to convert it into readable text. Ensure the binary is separated by spaces for accurate conversion."
+  text-qrcode:
+    title: "text qrcode"
+    description: "Generate clean and customizable slugs from your text with advanced options like removing numbers, changing case, and selecting separators."
+  vcard-qrcode:
+    title: "vcard qrcode"
+    description: "Convert your Morse Code input into readable text. Ensure proper formatting with spaces between letters and double spaces between words."
+  whatsapp-qrcode:
+    title: "whatsapp qrcode"
+    description: "Quickly sort a list of words in either ascending or descending order. Use this tool for better organization, SEO, or content management."
+  wifi-qrcode:
+    title: "wifi qrcode"
+    description: "Generate clean and customizable slugs from your text with advanced options like removing numbers, changing case, and selecting separators."
+  draw-signature:
+    title: "draw signature"
+    description: "Draw and save your signature."
+  calculatorage-calculator:
+    title: "age calculator"
+    description: "Calculate your age by entering your date of birth."
+  calculatorbmi-calculator:
+    title: "bmi calculator"
+    description: "Determine your Body Mass Index (BMI) based on your height and weight."
+  calculatorbody-fat-calculator:
+    title: "body fat calculator"
+    description: "Calculate your body fat percentage using various inputs."
+  calculatorcalories-calculator:
+    title: "calories calculator"
+    description: "Estimate the number of calories you need to maintain, lose, or gain weight."
+  calculatorelectricity-calculator:
+    title: "electricity calculator"
+    description: "Calculate your electricity consumption and cost based on usage."
+  calculatorlength-calculator:
+    title: "length calculator"
+    description: "Convert between different units of length, such as meters, feet, and inches."
+  calculatorloan-calculator:
+    title: "loan calculator"
+    description: "Calculate loan repayments based on interest rate, loan amount, and term."
+  calculatormortgage-calculator:
+    title: "mortgage calculator"
+    description: "Estimate your monthly mortgage payments based on loan details."
+  calculatorovulation-calculator:
+    title: "ovulation calculator"
+    description: "Predict your ovulation days and track your fertility cycle."
+  calculatorpatio-calculator:
+    title: "patio calculator"
+    description: "Calculate the materials needed for building a patio of given dimensions."
+  calculatorpaypal-fee-calculator:
+    title: "paypal fee calculator"
+    description: "Calculate the fees PayPal charges for transactions."
+  calculatorpercentage-calculator:
+    title: "percentage calculator"
+    description: "Calculate percentages, percentage increase or decrease, and more."
+  calculatorsales-tax-calculator:
+    title: "sales tax calculator"
+    description: "Calculate sales tax for different products or services."
+  calculatorscientific-calculator:
+    title: "scientific calculator"
+    description: "Perform advanced mathematical calculations and functions."
+  calculatorspeed-calculator:
+    title: "speed calculator"
+    description: "Calculate speed, distance, or time based on two inputs."
+  calculatorstripe-fee-calculator:
+    title: "stripe fee calculator"
+    description: "Calculate the fees Stripe charges for transactions."
+  calculatortemperature-calculator:
+    title: "temperature calculator"
+    description: "Convert between different temperature units, like Celsius and Fahrenheit."
+  calculatortile-calculator:
+    title: "tile calculator"
+    description: "Estimate the number of tiles needed for a flooring or wall area."
+  calculatortime-calculator:
+    title: "time calculator"
+    description: "Add, subtract, or calculate differences between times."
+  calculatorvat-calculator:
+    title: "VAT calculator"
+    description: "Calculate the Value Added Tax (VAT) for goods or services."
+  calculatorvolume-calculator:
+    title: "volume calculator"
+    description: "Convert between different units of volume, such as liters and gallons."
+  calculatorweight-calculator:
+    title: "weight calculator"
+    description: "Convert between different units of weight, such as kilograms and pounds."
+  color-picker:
+    title: "color picker"
+    description: "Pick and convert colors."
+  password-generator:
+    title: "password generator"
+    description: "Generate secure random passwords."
+  text-toolsbionic-reading-converter:
+    title: "bionic reading converter"
+    description: "Convert your texts into Bionic Reading mode to read them faster than before"
+  text-toolscase-convertor:
+    title: "case convertor"
+    description: "Convert your text or string to uppercase, lowercase, title case & sentence case"
+  text-toolsconvert-binary-to-text:
+    title: "convert binary to text"
+    description: "Enter binary code to convert it into readable text. Ensure the binary is separated by spaces for accurate conversion."
+  text-toolsconvert-text-to-binary:
+    title: "convert text to binary"
+    description: "Generate clean and customizable slugs from your text with advanced options like removing numbers, changing case, and selecting separators."
+  text-toolsconverter-morse-code-to-text:
+    title: "converter morse code to text"
+    description: "Convert your Morse Code input into readable text. Ensure proper formatting with spaces between letters and double spaces between words."
+  text-toolsconverter-text-to-morse-code:
+    title: "converter text to morse code"
+    description: "Quickly sort a list of words in either ascending or descending order. Use this tool for better organization, SEO, or content management."
+  text-toolsmulti-line-slug-generator:
+    title: "multi line slug generator"
+    description: "Generate clean and customizable slugs from your text with advanced options like removing numbers, changing case, and selecting separators."
+  text-toolsmultiple-whitespace-remover:
+    title: "multiple whitespace remover"
+    description: "Enter binary code to convert it into readable text. Ensure the binary is separated by spaces for accurate conversion"
+  text-toolsreplace-word-from-text:
+    title: "replace word from text"
+    description: "Quickly replace words in a text for better organization, SEO, or content management"
+  text-toolssort-text:
+    title: "sort text"
+    description: "Quickly sort a list of words in either ascending or descending order. Use this tool for better organization, SEO, or content management"
+  text-toolstext-to-handwriting-converter:
+    title: "text to handwriting converter"
+    description: "Convert text into handwriting styles."
+  text-toolsword-frequency-checker:
+    title: "word frequency checker"
+    description: "Analyze the frequency of each word in your text for better insights and organization."
+  text-toolswords-count:
+    title: "words count"
+    description: "Analyze text to calculate word count, number count, character count, and line count."
+  cpp-compiler:
+    title: "c++ compiler"
+    description: "Compile and run C++ code online."
+  javascript-compiler:
+    title: "javascript compiler"
+    description: "Compile and run JavaScript code online."
+  python-compiler:
+    title: "python compiler"
+    description: "Compile and run Python code online."
+  youtube-tag-generator:
+    title: "youtube tag generator"
+    description: "Generate relevant YouTube tags for your videos."
+  pdf-compressor:
+    title: "pdf compressor"
+    description: "Reduce PDF file size without losing quality. Perfect for email attachments and storage."
+  watermark-pdf:
+    title: "watermark pdf"
+    description: "Add text or image watermarks to your PDF documents for branding and protection."
+  delete-pdf-pages:
+    title: "delete pdf pages"
+    description: "Remove unwanted pages from your PDF documents with just a few clicks."
+  xml-to-json:
+    title: "XML to JSON"
+    description: "Convert an XML document into JSON."
+  json-to-xml:
+    title: "JSON to XML"
+    description: "Convert JSON data into XML."
+  markdown-to-html:
+    title: "Markdown to HTML"
+    description: "Convert Markdown text into HTML."
+  safelink-decoder:
+    title: "Safelink decoder"
+    description: "Decode safelink URLs into their original destination."
+  email-normalizer:
+    title: "Email normalizer"
+    description: "Normalize email addresses by removing dots and plus tags."
+  regex-tester:
+    title: "RegExp tester"
+    description: "Test regular expressions against sample text."
+  regex-memo:
+    title: "RegExp memo"
+    description: "Browse a cheat sheet of common regular expression patterns."
+  ascii-text-drawer:
+    title: "ASCII text drawer"
+    description: "Create decorative ASCII text art."
