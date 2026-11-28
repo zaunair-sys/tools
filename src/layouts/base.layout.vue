@@ -2,7 +2,7 @@
 import { NIcon } from 'naive-ui';
 
 import { RouterLink, useRoute } from 'vue-router';
-import { Heart, Home2, Menu2 } from '@vicons/tabler';
+import { Home2, Menu2 } from '@vicons/tabler';
 
 import { storeToRefs } from 'pinia';
 import MenuLayout from '../components/MenuLayout.vue';
@@ -11,14 +11,10 @@ import { useStyleStore } from '@/stores/style.store';
 import { config } from '@/config';
 import type { ToolCategory } from '@/tools/tools.types';
 import { formatToolName, useToolStore } from '@/tools/tools.store';
-import { useTracker } from '@/modules/tracker/tracker.services';
 import CollapsibleToolMenu from '@/components/CollapsibleToolMenu.vue';
 
 const styleStore = useStyleStore();
-const version = config.app.version;
-const commitSha = config.app.lastCommitSha.slice(0, 7);
 
-const { tracker } = useTracker();
 const { t } = useI18n();
 const route = useRoute();
 
@@ -48,14 +44,13 @@ const topbarLabel = computed(() => {
             <icon-mdi:tools />
           </span>
           <span class="brand-copy">
-            <strong>IT Tools</strong>
+            <strong>Allinonekit</strong>
             <small>{{ $t('home.subtitle') }}</small>
           </span>
         </RouterLink>
 
         <div class="sidebar-scroll pretty-scrollbar">
           <div v-if="styleStore.isSmallScreen" class="mobile-actions">
-            <locale-selector w="100%" />
             <div flex justify-center>
               <NavbarButtons />
             </div>
@@ -71,26 +66,12 @@ const topbarLabel = computed(() => {
 
         <footer class="sidebar-footer">
           <div class="footer-version">
-            IT-Tools
-            <c-link target="_blank" rel="noopener" :href="`https://github.com/CorentinTh/it-tools/tree/v${version}`">
-              v{{ version }}
-            </c-link>
-            <template v-if="commitSha && commitSha.length > 0">
-              <span class="footer-dot">·</span>
-              <c-link
-                target="_blank"
-                rel="noopener"
-                type="primary"
-                :href="`https://github.com/CorentinTh/it-tools/tree/${commitSha}`"
-              >
-                {{ commitSha }}
-              </c-link>
-            </template>
+            Allinonekit
           </div>
           <div class="footer-credit">
             © {{ new Date().getFullYear() }}
-            <c-link target="_blank" rel="noopener" href="https://corentin.tech?utm_source=it-tools&utm_medium=footer">
-              Corentin Thomasset
+            <c-link target="_blank" rel="noopener" href="https://www.linkedin.com/in/syed-zunair-gillani/">
+              Muhammad Zunair
             </c-link>
           </div>
         </footer>
@@ -131,23 +112,7 @@ const topbarLabel = computed(() => {
         </div>
 
         <div class="topbar-end">
-          <locale-selector v-if="!styleStore.isSmallScreen" />
           <NavbarButtons v-if="!styleStore.isSmallScreen" />
-
-          <c-tooltip position="bottom" :tooltip="$t('home.support')">
-            <c-button
-              round
-              href="https://www.buymeacoffee.com/cthmsst"
-              rel="noopener"
-              target="_blank"
-              class="support-button"
-              :bordered="false"
-              @click="() => tracker.trackEvent({ eventName: 'Support button clicked' })"
-            >
-              <NIcon :component="Heart" size="17" />
-              <span class="support-label">{{ $t('home.buyMeACoffee') }}</span>
-            </c-button>
-          </c-tooltip>
         </div>
       </div>
     </template>
@@ -255,10 +220,6 @@ const topbarLabel = computed(() => {
   line-height: 1.7;
   text-align: center;
 
-  .footer-dot {
-    margin: 0 4px;
-  }
-
   .footer-credit {
     margin-top: 2px;
     opacity: 0.85;
@@ -314,44 +275,10 @@ const topbarLabel = computed(() => {
   color: var(--app-text-muted);
 }
 
-.support-button {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  height: 38px;
-  padding: 0 16px;
-  border: none;
-  border-radius: 999px;
-  color: #fff !important;
-  font-weight: 600;
-  font-size: 13px;
-  background: linear-gradient(120deg, #4f46e5 0%, #6366f1 55%, #06b6d4 140%);
-  box-shadow: 0 8px 20px -10px rgba(79, 70, 229, 0.8);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
-
-  &:hover {
-    transform: translateY(-1px);
-    filter: brightness(1.06);
-    box-shadow: 0 12px 24px -10px rgba(79, 70, 229, 0.9);
-  }
-}
-
 @media (max-width: 1100px) {
   .topbar-page,
   .topbar-divider {
     display: none;
-  }
-}
-
-@media (max-width: 900px) {
-  .support-label {
-    display: none;
-  }
-
-  .support-button {
-    width: 38px;
-    padding: 0;
-    justify-content: center;
   }
 }
 </style>

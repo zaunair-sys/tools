@@ -16,7 +16,7 @@ const message = useMessage();
 const { copy, isJustCopied } = useCopy({ createToast: false });
 
 const head = computed<HeadObject>(() => ({
-  title: `${route.meta.name} - IT Tools`,
+  title: `${route.meta.name} - Allinonekit`,
   meta: [
     {
       name: 'description',

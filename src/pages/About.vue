@@ -1,14 +1,14 @@
 <script setup lang="ts">
 import { useHead } from '@vueuse/head';
 
-useHead({ title: 'About - IT Tools' });
+useHead({ title: 'About - Allinonekit' });
 </script>
 
 <template>
   <div class="about-page">
     <header class="about-header">
       <span class="section-label">{{ $t('home.workspace', 'Workspace') }}</span>
-      <h1>{{ $t('about.heading', 'About IT Tools') }}</h1>
+      <h1>{{ $t('about.heading', 'About Allinonekit') }}</h1>
       <p>{{ $t('about.subtitle', 'A free, open-source toolbox built for people who work with technology.') }}</p>
     </header>
 

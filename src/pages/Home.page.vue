@@ -9,7 +9,7 @@ import { config } from '@/config';
 
 const toolStore = useToolStore();
 
-useHead({ title: 'IT Tools - Handy online tools for developers' });
+useHead({ title: 'Allinonekit - Handy online tools for developers' });
 
 const favoriteTools = computed(() => toolStore.favoriteTools);
 const activeCategory = ref<string | null>(null);
@@ -71,7 +71,7 @@ function onUpdateFavoriteTools() {
         <div class="hero-features">
           <span><icon-mdi-check-circle-outline /> {{ $t('home.hero.local', 'Runs locally') }}</span>
           <span><icon-mdi-shield-check-outline /> {{ $t('home.hero.private', 'Privacy first') }}</span>
-          <span><icon-mdi-github /> {{ $t('home.hero.opensource', 'Open source') }}</span>
+          <span>{{ $t('home.hero.opensource', 'Open source') }}</span>
         </div>
       </div>
 

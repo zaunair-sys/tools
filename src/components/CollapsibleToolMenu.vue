@@ -107,7 +107,7 @@ const menuOptions = computed(() =>
   gap: 8px;
   height: 36px;
   margin-bottom: 16px;
-  padding: 0 10px;
+  padding-left: 10px;
   border: 1px solid var(--app-border);
   border-radius: 10px;
   background-color: var(--app-surface-2);

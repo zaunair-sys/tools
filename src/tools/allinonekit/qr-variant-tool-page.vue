@@ -46,7 +46,7 @@ const configs: Record<string, QrConfig> = {
   },
   '/text-qrcode': {
     title: 'Text QR code',
-    fields: [{ key: 'text', label: 'Text', type: 'textarea', default: 'Hello from IT Tools', placeholder: 'Enter any text...' }],
+    fields: [{ key: 'text', label: 'Text', type: 'textarea', default: 'Hello from Allinonekit', placeholder: 'Enter any text...' }],
     payload: values => values.text ?? '',
   },
   '/vcard-qrcode': {
