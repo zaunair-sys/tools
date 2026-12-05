@@ -1,11 +1,11 @@
 import { Code } from '@vicons/tabler';
 import { defineTool } from '../tool';
-import { translate } from '@/plugins/i18n.plugin';
+
 
 export const tool = defineTool({
-  name: translate('tools.html-entities.title'),
+  name: 'Escape HTML entities',
   path: '/html-entities',
-  description: translate('tools.html-entities.description'),
+  description: 'Escape or unescape HTML entities (replace characters like <,>, &, " and \\' with their HTML version)',
   keywords: ['html', 'entities', 'escape', 'unescape', 'special', 'characters', 'tags'],
   component: () => import('./html-entities.vue'),
   icon: Code,

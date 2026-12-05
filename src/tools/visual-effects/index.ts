@@ -1,11 +1,11 @@
 import { AbcRound } from '@vicons/material';
 import { defineTool } from '../tool';
-import { translate } from '@/plugins/i18n.plugin';
+
 
 export const tool = defineTool({
-  name: translate('tools.visual-effects.title'),
+  name: 'Visual Effects',
   path: '/visual-effects',
-  description: translate('tools.visual-effects.description'),
+  description: 'Zalgo, glitch, scrolling text, marquee, zigzag, draw box around text.',
   keywords: ['zalgo', 'undo-zalgo', 'glitch', 'scroll-text', 'marquee', 'zigzag', 'draw-box'],
   component: () => import('./visual-effects.vue'),
   icon: AbcRound,

@@ -1,11 +1,11 @@
 import { AbcRound } from '@vicons/material';
 import { defineTool } from '../tool';
-import { translate } from '@/plugins/i18n.plugin';
+
 
 export const tool = defineTool({
-  name: translate('tools.palindrome-tool.title'),
+  name: 'Palindrome Tool',
   path: '/palindrome-tool',
-  description: translate('tools.palindrome-tool.description'),
+  description: 'Create a palindrome from text or check if text is a palindrome.',
   keywords: ['create-palindrome', 'check-palindrome'],
   component: () => import('./palindrome-tool.vue'),
   icon: AbcRound,

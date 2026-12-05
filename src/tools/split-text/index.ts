@@ -1,11 +1,11 @@
 import { AbcRound } from '@vicons/material';
 import { defineTool } from '../tool';
-import { translate } from '@/plugins/i18n.plugin';
+
 
 export const tool = defineTool({
-  name: translate('tools.split-text.title'),
+  name: 'Split Text',
   path: '/split-text',
-  description: translate('tools.split-text.description'),
+  description: 'Split text into parts using a delimiter.',
   keywords: ['split'],
   component: () => import('./split-text.vue'),
   icon: AbcRound,

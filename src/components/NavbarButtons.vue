@@ -7,27 +7,15 @@ const { isDarkTheme } = toRefs(styleStore);
 </script>
 
 <template>
-  <c-tooltip :tooltip="$t('home.nav.twitterX')" position="bottom">
-    <c-button
-      circle
-      variant="text"
-      class="icon-button"
-      href="https://x.com/ittoolsdottech"
-      rel="noopener"
-      target="_blank"
-      :aria-label="$t('home.nav.twitterXAccount')"
-    >
-      <n-icon size="20" :component="IconBrandX" />
+  <c-tooltip :tooltip="isDarkTheme ? 'Light mode' : 'Dark mode'" position="bottom">
+    <c-button circle variant="text" class="icon-button" :aria-label="isDarkTheme ? 'Light mode' : 'Dark Mode'" @click="() => styleStore.toggleDark()">
+      <n-icon v-if="isDarkTheme" size="20" :component="IconSun" />
+      <n-icon v-else size="20" :component="IconMoon" />
     </c-button>
   </c-tooltip>
 
-  <c-tooltip :tooltip="$t('home.nav.about')" position="bottom">
-    <c-button circle variant="text" class="icon-button" to="/about" :aria-label="$t('home.nav.aboutLabel')">
-      <n-icon size="20" :component="IconInfoCircle" />
-    </c-button>
-  </c-tooltip>
-  <c-tooltip :tooltip="isDarkTheme ? $t('home.nav.lightMode') : $t('home.nav.darkMode')" position="bottom">
-    <c-button circle variant="text" class="icon-button" :aria-label="$t('home.nav.mode')" @click="() => styleStore.toggleDark()">
+  <c-tooltip :tooltip="isDarkTheme ? 'Light mode' : 'Dark mode'" position="bottom">
+    <c-button circle variant="text" class="icon-button" :aria-label="isDarkTheme ? 'Dark mode' : 'Light mode'" @click="() => styleStore.toggleDark()">
       <n-icon v-if="isDarkTheme" size="20" :component="IconSun" />
       <n-icon v-else size="20" :component="IconMoon" />
     </c-button>

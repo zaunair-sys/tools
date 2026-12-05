@@ -1,11 +1,11 @@
 import { Edit } from '@vicons/tabler';
 import { defineTool } from '../tool';
-import { translate } from '@/plugins/i18n.plugin';
+
 
 export const tool = defineTool({
-  name: translate('tools.edit-pdf.title'),
+  name: 'Edit PDF',
   path: '/edit-pdf',
-  description: translate('tools.edit-pdf.description'),
+  description: 'Add text annotations to any page of a PDF file.',
   keywords: ['pdf', 'edit', 'annotate', 'text', 'modify'],
   component: () => import('./edit-pdf.vue'),
   icon: Edit,

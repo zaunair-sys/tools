@@ -1,11 +1,11 @@
 import { FileDiff } from '@vicons/tabler';
 import { defineTool } from '../tool';
-import { translate } from '@/plugins/i18n.plugin';
+
 
 export const tool = defineTool({
-  name: translate('tools.compare-pdfs.title'),
+  name: 'Compare PDFs',
   path: '/compare-pdfs',
-  description: translate('tools.compare-pdfs.description'),
+  description: 'Compare two PDF files side by side and see the differences in text content.',
   keywords: ['pdf', 'compare', 'diff', 'difference', 'text'],
   component: () => import('./compare-pdfs.vue'),
   icon: FileDiff,

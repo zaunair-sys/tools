@@ -1,11 +1,11 @@
 import { FilePlus } from '@vicons/tabler';
 import { defineTool } from '../tool';
-import { translate } from '@/plugins/i18n.plugin';
+
 
 export const tool = defineTool({
-  name: translate('tools.create-pdf.title'),
+  name: 'Create PDF',
   path: '/create-pdf',
-  description: translate('tools.create-pdf.description'),
+  description: 'Create a PDF document from text content with customizable page size and font size.',
   keywords: ['pdf', 'create', 'generate', 'text', 'document', 'writer'],
   component: () => import('./create-pdf.vue'),
   icon: FilePlus,

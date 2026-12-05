@@ -111,7 +111,7 @@ function activateOption(option: PaletteOption) {
   <div flex-1>
     <button class="palette-trigger" type="button" @click="open">
       <icon-mdi-search class="palette-trigger-icon" />
-      <span class="palette-trigger-label">{{ $t('search.label') }} tools, commands...</span>
+      <span class="palette-trigger-label">{{ 'Search tools, commands...' }} tools, commands...</span>
       <kbd class="palette-kbd">{{ isMac ? '⌘' : 'Ctrl' }} K</kbd>
     </button>
 

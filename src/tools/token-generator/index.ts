@@ -1,11 +1,10 @@
 import { ArrowsShuffle } from '@vicons/tabler';
 import { defineTool } from '../tool';
-import { translate } from '@/plugins/i18n.plugin';
 
 export const tool = defineTool({
-  name: translate('tools.token-generator.title'),
+  name: 'Token generator',
   path: '/token-generator',
-  description: translate('tools.token-generator.description'),
+  description: 'Generate random string with the chars you want, uppercase or lowercase letters, numbers and/or symbols.',
   keywords: ['token', 'random', 'string', 'alphanumeric', 'symbols', 'number', 'letters', 'lowercase', 'uppercase', 'password'],
   component: () => import('./token-generator.tool.vue'),
   icon: ArrowsShuffle,

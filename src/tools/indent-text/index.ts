@@ -1,11 +1,11 @@
 import { AbcRound } from '@vicons/material';
 import { defineTool } from '../tool';
-import { translate } from '@/plugins/i18n.plugin';
+
 
 export const tool = defineTool({
-  name: translate('tools.indent-text.title'),
+  name: 'Indent / Unindent Text',
   path: '/indent-text',
-  description: translate('tools.indent-text.description'),
+  description: 'Add or remove indentation from text lines.',
   keywords: ['indent', 'unindent'],
   component: () => import('./indent-text.vue'),
   icon: AbcRound,

@@ -1,11 +1,11 @@
 import { FileDiff } from '@vicons/tabler';
 import { defineTool } from '../tool';
-import { translate } from '@/plugins/i18n.plugin';
+
 
 export const tool = defineTool({
-  name: translate('tools.text-diff.title'),
+  name: 'Text diff',
   path: '/text-diff',
-  description: translate('tools.text-diff.description'),
+  description: 'Compare two texts and see the differences between them.',
   keywords: ['text', 'diff', 'compare', 'string', 'text diff', 'code'],
   component: () => import('./text-diff.vue'),
   icon: FileDiff,

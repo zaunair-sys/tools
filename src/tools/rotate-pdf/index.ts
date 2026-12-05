@@ -1,11 +1,11 @@
 import { RotateClockwise } from '@vicons/tabler';
 import { defineTool } from '../tool';
-import { translate } from '@/plugins/i18n.plugin';
+
 
 export const tool = defineTool({
-  name: translate('tools.rotate-pdf.title'),
+  name: 'Rotate PDF',
   path: '/rotate-pdf',
-  description: translate('tools.rotate-pdf.description'),
+  description: 'Rotate pages in a PDF file by 90, 180 or 270 degrees.',
   keywords: ['pdf', 'rotate', 'turn', 'orientation', 'landscape', 'portrait'],
   component: () => import('./rotate-pdf.vue'),
   icon: RotateClockwise,

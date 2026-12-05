@@ -1,11 +1,11 @@
 import { AbcRound } from '@vicons/material';
 import { defineTool } from '../tool';
-import { translate } from '@/plugins/i18n.plugin';
+
 
 export const tool = defineTool({
-  name: translate('tools.find-replace.title'),
+  name: 'Find and Replace',
   path: '/find-replace',
-  description: translate('tools.find-replace.description'),
+  description: 'Find and replace text with optional regex support.',
   keywords: ['find-replace'],
   component: () => import('./find-replace.vue'),
   icon: AbcRound,

@@ -2,12 +2,12 @@ import { HttpRound } from '@vicons/material';
 import { defineTool } from '../tool';
 
 import { codesByCategories } from './http-status-codes.constants';
-import { translate } from '@/plugins/i18n.plugin';
+
 
 export const tool = defineTool({
-  name: translate('tools.http-status-codes.title'),
+  name: 'HTTP status codes',
   path: '/http-status-codes',
-  description: translate('tools.http-status-codes.description'),
+  description: 'The list of all HTTP status codes, their name, and their meaning.',
   keywords: [
     'http',
     'status',

@@ -1,11 +1,11 @@
 import { Temperature } from '@vicons/tabler';
 import { defineTool } from '../tool';
-import { translate } from '@/plugins/i18n.plugin';
+
 
 export const tool = defineTool({
-  name: translate('tools.temperature-converter.title'),
+  name: 'Temperature converter',
   path: '/temperature-converter',
-  description: translate('tools.temperature-converter.description'),
+  description: 'Degrees temperature conversions for Kelvin, Celsius, Fahrenheit, Rankine, Delisle, Newton, Réaumur, and Rømer.',
   keywords: [
     'temperature',
     'converter',

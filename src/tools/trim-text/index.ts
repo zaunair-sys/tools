@@ -1,11 +1,11 @@
 import { AbcRound } from '@vicons/material';
 import { defineTool } from '../tool';
-import { translate } from '@/plugins/i18n.plugin';
+
 
 export const tool = defineTool({
-  name: translate('tools.trim-text.title'),
+  name: 'Trim Text',
   path: '/trim-text',
-  description: translate('tools.trim-text.description'),
+  description: 'Remove leading and trailing whitespace from text.',
   keywords: ['trim'],
   component: () => import('./trim-text.vue'),
   icon: AbcRound,

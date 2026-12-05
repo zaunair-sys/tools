@@ -1,11 +1,11 @@
 import { FileText } from '@vicons/tabler';
 import { defineTool } from '../tool';
-import { translate } from '@/plugins/i18n.plugin';
+
 
 export const tool = defineTool({
-  name: translate('tools.text-statistics.title'),
+  name: 'Text statistics',
   path: '/text-statistics',
-  description: translate('tools.text-statistics.description'),
+  description: 'Get information about a text, the number of characters, the number of words, its size in bytes, ...',
   keywords: ['text', 'statistics', 'length', 'characters', 'count', 'size', 'bytes'],
   component: () => import('./text-statistics.vue'),
   icon: FileText,

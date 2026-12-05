@@ -1,11 +1,11 @@
 import { AlignJustified } from '@vicons/tabler';
 import { defineTool } from '../tool';
-import { translate } from '@/plugins/i18n.plugin';
+
 
 export const tool = defineTool({
-  name: translate('tools.yaml-to-json-converter.title'),
+  name: 'YAML to JSON converter',
   path: '/yaml-to-json-converter',
-  description: translate('tools.yaml-to-json-converter.description'),
+  description: 'Simply convert YAML to JSON with this online live converter.',
   keywords: ['yaml', 'to', 'json'],
   component: () => import('./yaml-to-json.vue'),
   icon: AlignJustified,

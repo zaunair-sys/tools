@@ -1,11 +1,11 @@
 import { AlignJustified } from '@vicons/tabler';
 import { defineTool } from '../tool';
-import { translate } from '@/plugins/i18n.plugin';
+
 
 export const tool = defineTool({
-  name: translate('tools.yaml-to-toml.title'),
+  name: 'YAML to TOML',
   path: '/yaml-to-toml',
-  description: translate('tools.yaml-to-toml.description'),
+  description: 'Parse and convert YAML to TOML.',
   keywords: ['yaml', 'to', 'toml', 'convert', 'transform'],
   component: () => import('./yaml-to-toml.vue'),
   icon: AlignJustified,

@@ -1,11 +1,11 @@
 import { AbcRound } from '@vicons/material';
 import { defineTool } from '../tool';
-import { translate } from '@/plugins/i18n.plugin';
+
 
 export const tool = defineTool({
-  name: translate('tools.printf-text.title'),
+  name: 'Printf Text',
   path: '/printf-text',
-  description: translate('tools.printf-text.description'),
+  description: 'Format text using a printf-style template (use %s).',
   keywords: ['printf'],
   component: () => import('./printf-text.vue'),
   icon: AbcRound,

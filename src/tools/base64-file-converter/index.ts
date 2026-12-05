@@ -1,11 +1,11 @@
 import { FileDigit } from '@vicons/tabler';
 import { defineTool } from '../tool';
-import { translate } from '@/plugins/i18n.plugin';
+
 
 export const tool = defineTool({
-  name: translate('tools.base64-file-converter.title'),
+  name: 'Base64 file converter',
   path: '/base64-file-converter',
-  description: translate('tools.base64-file-converter.description'),
+  description: 'Convert a string, file, or image into its base64 representation.',
   keywords: ['base64', 'converter', 'upload', 'image', 'file', 'conversion', 'web', 'data', 'format'],
   component: () => import('./base64-file-converter.vue'),
   icon: FileDigit,

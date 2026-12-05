@@ -18,7 +18,7 @@ const theme = useThemeVars();
 
         <div class="tool-card-actions">
           <span v-if="tool.isNew" class="new-badge" :style="{ 'background-color': theme.primaryColor }">
-            {{ $t('toolCard.new') }}
+            New
           </span>
           <FavoriteButton :tool="tool" />
         </div>

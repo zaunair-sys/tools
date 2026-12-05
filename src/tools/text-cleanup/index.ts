@@ -1,11 +1,11 @@
 import { AbcRound } from '@vicons/material';
 import { defineTool } from '../tool';
-import { translate } from '@/plugins/i18n.plugin';
+
 
 export const tool = defineTool({
-  name: translate('tools.text-cleanup.title'),
+  name: 'Text Cleanup',
   path: '/text-cleanup',
-  description: translate('tools.text-cleanup.description'),
+  description: 'Clean text: remove extra spaces, whitespace, punctuation, diacritics, censor, anonymize.',
   keywords: ['remove-extra-spaces', 'remove-whitespace', 'remove-punctuation', 'remove-diacritics', 'censor-words', 'anonymize', 'remove-letters'],
   component: () => import('./text-cleanup.vue'),
   icon: AbcRound,

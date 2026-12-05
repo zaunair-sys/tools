@@ -1,11 +1,11 @@
 import { Binary } from '@vicons/tabler';
 import { defineTool } from '../tool';
-import { translate } from '@/plugins/i18n.plugin';
+
 
 export const tool = defineTool({
-  name: translate('tools.ipv4-address-converter.title'),
+  name: 'IPv4 address converter',
   path: '/ipv4-address-converter',
-  description: translate('tools.ipv4-address-converter.description'),
+  description: 'Convert an IP address into decimal, binary, hexadecimal, or even an IPv6 representation of it.',
   keywords: ['ipv4', 'address', 'converter', 'decimal', 'hexadecimal', 'binary', 'ipv6'],
   component: () => import('./ipv4-address-converter.vue'),
   icon: Binary,

@@ -1,11 +1,11 @@
 import { Photo } from '@vicons/tabler';
 import { defineTool } from '../tool';
-import { translate } from '@/plugins/i18n.plugin';
+
 
 export const tool = defineTool({
-  name: translate('tools.images-to-pdf.title'),
+  name: 'Images to PDF',
   path: '/images-to-pdf',
-  description: translate('tools.images-to-pdf.description'),
+  description: 'Convert multiple images (PNG, JPG) into a single PDF file with customizable page size and orientation.',
   keywords: ['pdf', 'images', 'convert', 'jpg', 'png', 'image to pdf', 'converter'],
   component: () => import('./images-to-pdf.vue'),
   icon: Photo,

@@ -1,11 +1,11 @@
 import { FileDigit } from '@vicons/tabler';
 import { defineTool } from '../tool';
-import { translate } from '@/plugins/i18n.plugin';
+
 
 export const tool = defineTool({
-  name: translate('tools.base64-string-converter.title'),
+  name: 'Base64 string encoder/decoder',
   path: '/base64-string-converter',
-  description: translate('tools.base64-string-converter.description'),
+  description: 'Simply encode and decode strings into their base64 representation.',
   keywords: ['base64', 'converter', 'conversion', 'web', 'data', 'format', 'atob', 'btoa'],
   component: () => import('./base64-string-converter.vue'),
   icon: FileDigit,

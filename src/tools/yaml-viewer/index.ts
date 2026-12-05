@@ -1,11 +1,11 @@
 import { AlignJustified } from '@vicons/tabler';
 import { defineTool } from '../tool';
-import { translate } from '@/plugins/i18n.plugin';
+
 
 export const tool = defineTool({
-  name: translate('tools.yaml-prettify.title'),
+  name: 'YAML prettify and format',
   path: '/yaml-prettify',
-  description: translate('tools.yaml-prettify.description'),
+  description: 'Prettify your YAML string into a friendly, human-readable format.',
   keywords: ['yaml', 'viewer', 'prettify', 'format'],
   component: () => import('./yaml-viewer.vue'),
   icon: AlignJustified,

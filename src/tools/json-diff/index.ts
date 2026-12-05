@@ -1,11 +1,11 @@
 import { CompareArrowsRound } from '@vicons/material';
 import { defineTool } from '../tool';
-import { translate } from '@/plugins/i18n.plugin';
+
 
 export const tool = defineTool({
-  name: translate('tools.json-diff.title'),
+  name: 'JSON diff',
   path: '/json-diff',
-  description: translate('tools.json-diff.description'),
+  description: 'Compare two JSON objects and get the differences between them.',
   keywords: ['json', 'diff', 'compare', 'difference', 'object', 'data'],
   component: () => import('./json-diff.vue'),
   icon: CompareArrowsRound,

@@ -1,11 +1,11 @@
 import { Camera } from '@vicons/tabler';
 import { defineTool } from '../tool';
-import { translate } from '@/plugins/i18n.plugin';
+
 
 export const tool = defineTool({
-  name: translate('tools.camera-recorder.title'),
+  name: 'Camera recorder',
   path: '/camera-recorder',
-  description: translate('tools.camera-recorder.description'),
+  description: 'Take a picture or record a video from your webcam or camera.',
   keywords: ['camera', 'recoder'],
   component: () => import('./camera-recorder.vue'),
   icon: Camera,

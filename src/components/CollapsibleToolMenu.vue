@@ -62,15 +62,15 @@ const menuOptions = computed(() =>
 <template>
   <div class="sidebar-filter">
     <icon-mdi-search class="filter-icon" />
-    <input v-model="query" type="search" :placeholder="$t('home.filterTools', 'Filter tools...')" :aria-label="$t('home.filterTools', 'Filter tools')">
-    <button v-if="query" type="button" class="filter-clear" :aria-label="$t('home.clearFilter', 'Clear filter')" @click="query = ''">
+    <input v-model="query" type="search" placeholder="Filter tools..." :aria-label="Filter tools">
+    <button v-if="query" type="button" class="filter-clear" aria-label="Clear filter" @click="query = ''">
       <icon-mdi-close />
     </button>
   </div>
 
   <div v-if="menuOptions.length === 0" class="filter-empty">
     <icon-mdi-magnify />
-    <span>{{ $t('home.noToolsFound', 'No tools found') }}</span>
+    <span>No tools found</span>
   </div>
 
   <nav v-else class="tool-nav">

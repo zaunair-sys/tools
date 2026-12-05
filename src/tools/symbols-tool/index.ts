@@ -1,11 +1,11 @@
 import { AbcRound } from '@vicons/material';
 import { defineTool } from '../tool';
-import { translate } from '@/plugins/i18n.plugin';
+
 
 export const tool = defineTool({
-  name: translate('tools.symbols-tool.title'),
+  name: 'Symbols',
   path: '/symbols-tool',
-  description: translate('tools.symbols-tool.description'),
+  description: 'Insert, add, or remove symbols in text.',
   keywords: ['insert-symbols', 'add-symbols-around', 'add-symbols-around-words', 'remove-symbols-around-words', 'remove-random-symbols', 'sort-symbols'],
   component: () => import('./symbols-tool.vue'),
   icon: AbcRound,

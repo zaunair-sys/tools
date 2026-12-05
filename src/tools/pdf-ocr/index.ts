@@ -1,11 +1,11 @@
 import { defineTool } from '../tool';
-import { translate } from '@/plugins/i18n.plugin';
+
 import TextRecognitionIcon from '~icons/mdi/text-recognition';
 
 export const tool = defineTool({
-  name: translate('tools.pdf-ocr.title'),
+  name: 'PDF OCR',
   path: '/pdf-ocr',
-  description: translate('tools.pdf-ocr.description'),
+  description: 'Extract text content from text-based PDF files using client-side processing.',
   keywords: ['pdf', 'ocr', 'text', 'extract', 'recognize', 'scan'],
   component: () => import('./pdf-ocr.vue'),
   icon: TextRecognitionIcon,

@@ -1,11 +1,11 @@
 import { AbcRound } from '@vicons/material';
 import { defineTool } from '../tool';
-import { translate } from '@/plugins/i18n.plugin';
+
 
 export const tool = defineTool({
-  name: translate('tools.pad-text.title'),
+  name: 'Pad Text',
   path: '/pad-text',
-  description: translate('tools.pad-text.description'),
+  description: 'Left-pad or right-pad text with a character.',
   keywords: ['left-pad', 'right-pad'],
   component: () => import('./pad-text.vue'),
   icon: AbcRound,

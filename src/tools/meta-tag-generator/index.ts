@@ -1,11 +1,11 @@
 import { Tags } from '@vicons/tabler';
 import { defineTool } from '../tool';
-import { translate } from '@/plugins/i18n.plugin';
+
 
 export const tool = defineTool({
-  name: translate('tools.og-meta-generator.title'),
+  name: 'Open graph meta generator',
   path: '/og-meta-generator',
-  description: translate('tools.og-meta-generator.description'),
+  description: 'Generate open-graph and socials HTML meta tags for your website.',
   keywords: [
     'meta',
     'tag',

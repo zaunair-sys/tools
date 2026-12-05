@@ -1,11 +1,11 @@
 import { PasswordRound } from '@vicons/material';
 import { defineTool } from '../tool';
-import { translate } from '@/plugins/i18n.plugin';
+
 
 export const tool = defineTool({
-  name: translate('tools.basic-auth-generator.title'),
+  name: 'Basic auth generator',
   path: '/basic-auth-generator',
-  description: translate('tools.basic-auth-generator.description'),
+  description: 'Generate a base64 basic auth header from a username and password.',
   keywords: [
     'basic',
     'auth',

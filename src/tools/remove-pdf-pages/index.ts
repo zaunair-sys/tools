@@ -1,11 +1,11 @@
 import { TrashX } from '@vicons/tabler';
 import { defineTool } from '../tool';
-import { translate } from '@/plugins/i18n.plugin';
+
 
 export const tool = defineTool({
-  name: translate('tools.remove-pdf-pages.title'),
+  name: 'Remove PDF pages',
   path: '/remove-pdf-pages',
-  description: translate('tools.remove-pdf-pages.description'),
+  description: 'Remove specific pages from a PDF file.',
   keywords: ['pdf', 'remove', 'delete', 'pages', 'extract'],
   component: () => import('./remove-pdf-pages.vue'),
   icon: TrashX,

@@ -1,11 +1,11 @@
 import { Database } from '@vicons/tabler';
 import { defineTool } from '../tool';
-import { translate } from '@/plugins/i18n.plugin';
+
 
 export const tool = defineTool({
-  name: translate('tools.sql-prettify.title'),
+  name: 'SQL prettify and format',
   path: '/sql-prettify',
-  description: translate('tools.sql-prettify.description'),
+  description: 'Format and prettify your SQL queries online (it supports various SQL dialects).',
   keywords: [
     'sql',
     'prettify',

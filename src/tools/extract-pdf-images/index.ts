@@ -1,11 +1,11 @@
 import { defineTool } from '../tool';
-import { translate } from '@/plugins/i18n.plugin';
+
 import FileSearchIcon from '~icons/mdi/file-search-outline';
 
 export const tool = defineTool({
-  name: translate('tools.extract-pdf-images.title'),
+  name: 'Extract PDF images',
   path: '/extract-pdf-images',
-  description: translate('tools.extract-pdf-images.description'),
+  description: 'Extract all embedded images from a PDF file and download them individually.',
   keywords: ['pdf', 'extract', 'images', 'photos', 'pictures'],
   component: () => import('./extract-pdf-images.vue'),
   icon: FileSearchIcon,

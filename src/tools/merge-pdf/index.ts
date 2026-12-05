@@ -1,11 +1,11 @@
 import { FileDownload } from '@vicons/tabler';
 import { defineTool } from '../tool';
-import { translate } from '@/plugins/i18n.plugin';
+
 
 export const tool = defineTool({
-  name: translate('tools.merge-pdf.title'),
+  name: 'Merge PDF',
   path: '/merge-pdf',
-  description: translate('tools.merge-pdf.description'),
+  description: 'Combine multiple PDF files into a single PDF document by merging them together.',
   keywords: ['pdf', 'merge', 'combine', 'join', 'concatenate'],
   component: () => import('./merge-pdf.vue'),
   icon: FileDownload,

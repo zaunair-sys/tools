@@ -15,14 +15,13 @@ import CollapsibleToolMenu from '@/components/CollapsibleToolMenu.vue';
 
 const styleStore = useStyleStore();
 
-const { t } = useI18n();
 const route = useRoute();
 
 const toolStore = useToolStore();
 const { favoriteTools, toolsByCategory } = storeToRefs(toolStore);
 
 const tools = computed<ToolCategory[]>(() => [
-  ...(favoriteTools.value.length > 0 ? [{ name: t('tools.categories.favorite-tools'), components: favoriteTools.value }] : []),
+  ...(favoriteTools.value.length > 0 ? [{ name: 'Your favorite tools', components: favoriteTools.value }] : []),
   ...toolsByCategory.value,
 ]);
 
@@ -31,7 +30,7 @@ const topbarLabel = computed(() => {
     return formatToolName(String(route.meta.name));
   }
 
-  return route.name === 'about' ? t('home.nav.aboutLabel') : t('home.workspace', 'Workspace');
+  return route.name === 'about' ? 'About' : 'Workspace';
 });
 </script>
 
@@ -45,7 +44,7 @@ const topbarLabel = computed(() => {
           </span>
           <span class="brand-copy">
             <strong>Allinonekit</strong>
-            <small>{{ $t('home.subtitle') }}</small>
+            <small>"Allinonekit is a collection of 100+ free, browser-based tools for developers and IT professionals. All tools run entirely in your browser with no sign-up, no tracking, and complete privacy."</small>
           </span>
         </RouterLink>
 
@@ -57,7 +56,7 @@ const topbarLabel = computed(() => {
           </div>
 
           <div class="sidebar-label">
-            <span>{{ $t('home.browse', 'Browse tools') }}</span>
+            <span>Browse tools</span>
             <span class="sidebar-count">{{ toolStore.tools.length }}</span>
           </div>
 
@@ -68,6 +67,15 @@ const topbarLabel = computed(() => {
           <div class="footer-version">
             Allinonekit
           </div>
+          <nav class="footer-nav" aria-label="Legal and info links">
+            <c-link to="/about" class="footer-link">About</c-link>
+            <c-link to="/contact" class="footer-link">Contact</c-link>
+            <c-link to="/privacy-policy" class="footer-link">Privacy Policy</c-link>
+            <c-link to="/terms-conditions" class="footer-link">Terms & Conditions</c-link>
+            <c-link to="/cookie-policy" class="footer-link">Cookie Policy</c-link>
+            <c-link to="/disclaimer" class="footer-link">Disclaimer</c-link>
+            <c-link to="/faq" class="footer-link">FAQ</c-link>
+          </nav>
           <div class="footer-credit">
             © {{ new Date().getFullYear() }}
             <c-link target="_blank" rel="noopener" href="https://www.linkedin.com/in/syed-zunair-gillani/">
@@ -85,14 +93,14 @@ const topbarLabel = computed(() => {
             circle
             variant="text"
             class="icon-button"
-            :aria-label="$t('home.toggleMenu')"
+            :aria-label="'Toggle menu'"
             @click="styleStore.isMenuCollapsed = !styleStore.isMenuCollapsed"
           >
             <NIcon size="21" :component="Menu2" />
           </c-button>
 
-          <c-tooltip :tooltip="$t('home.home')" position="bottom">
-            <c-button to="/" circle variant="text" class="icon-button" :aria-label="$t('home.home')">
+          <c-tooltip :tooltip="'Home'" position="bottom">
+            <c-button to="/" circle variant="text" class="icon-button" :aria-label="'Home'">
               <NIcon size="21" :component="Home2" />
             </c-button>
           </c-tooltip>
@@ -100,8 +108,8 @@ const topbarLabel = computed(() => {
           <span class="topbar-divider" />
           <span class="topbar-page">{{ topbarLabel }}</span>
 
-          <c-tooltip v-if="config.app.env === 'development'" :tooltip="$t('home.uiLib')" position="bottom">
-            <c-button to="/c-lib" circle variant="text" class="icon-button" :aria-label="$t('home.uiLib')">
+          <c-tooltip v-if="config.app.env === 'development'" :tooltip="'UI Library'" position="bottom">
+            <c-button to="/c-lib" circle variant="text" class="icon-button" :aria-label="'UI Library'">
               <icon-mdi:brush-variant text-19px />
             </c-button>
           </c-tooltip>
@@ -219,6 +227,24 @@ const topbarLabel = computed(() => {
   font-size: 11px;
   line-height: 1.7;
   text-align: center;
+
+  .footer-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 8px;
+
+    .footer-link {
+      color: var(--app-text-muted);
+      text-decoration: none;
+      transition: color 0.2s ease;
+
+      &:hover {
+        color: var(--app-primary);
+      }
+    }
+  }
 
   .footer-credit {
     margin-top: 2px;

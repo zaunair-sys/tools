@@ -1,11 +1,11 @@
 import { LetterX } from '@vicons/tabler';
 import { defineTool } from '../tool';
-import { translate } from '@/plugins/i18n.plugin';
+
 
 export const tool = defineTool({
-  name: translate('tools.roman-numeral-converter.title'),
+  name: 'Roman numeral converter',
   path: '/roman-numeral-converter',
-  description: translate('tools.roman-numeral-converter.description'),
+  description: 'Convert Roman numerals to numbers and convert numbers to Roman numerals.',
   keywords: ['roman', 'arabic', 'converter', 'X', 'I', 'V', 'L', 'C', 'D', 'M'],
   component: () => import('./roman-numeral-converter.vue'),
   icon: LetterX,

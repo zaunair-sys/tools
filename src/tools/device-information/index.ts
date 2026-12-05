@@ -1,11 +1,11 @@
 import { DeviceDesktop } from '@vicons/tabler';
 import { defineTool } from '../tool';
-import { translate } from '@/plugins/i18n.plugin';
+
 
 export const tool = defineTool({
-  name: translate('tools.device-information.title'),
+  name: 'Device information',
   path: '/device-information',
-  description: translate('tools.device-information.description'),
+  description: 'Get information about your current device (screen size, pixel-ratio, user agent, ...)',
   keywords: [
     'device',
     'information',

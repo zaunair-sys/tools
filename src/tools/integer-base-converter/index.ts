@@ -1,11 +1,11 @@
 import { ArrowsLeftRight } from '@vicons/tabler';
 import { defineTool } from '../tool';
-import { translate } from '@/plugins/i18n.plugin';
+
 
 export const tool = defineTool({
-  name: translate('tools.base-converter.title'),
+  name: 'Integer base converter',
   path: '/base-converter',
-  description: translate('tools.base-converter.description'),
+  description: 'Convert a number between different bases (decimal, hexadecimal, binary, octal, base64, ...)',
   keywords: ['integer', 'number', 'base', 'conversion', 'decimal', 'hexadecimal', 'binary', 'octal', 'base64'],
   component: () => import('./integer-base-converter.vue'),
   icon: ArrowsLeftRight,

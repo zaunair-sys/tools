@@ -1,11 +1,11 @@
 import { AlignJustified } from '@vicons/tabler';
 import { defineTool } from '../tool';
-import { translate } from '@/plugins/i18n.plugin';
+
 
 export const tool = defineTool({
-  name: translate('tools.bip39-generator.title'),
+  name: 'BIP39 passphrase generator',
   path: '/bip39-generator',
-  description: translate('tools.bip39-generator.description'),
+  description: 'Generate a BIP39 passphrase from an existing or random mnemonic, or get the mnemonic from the passphrase.',
   keywords: ['BIP39', 'passphrase', 'generator', 'mnemonic', 'entropy'],
   component: () => import('./bip39-generator.vue'),
   icon: AlignJustified,

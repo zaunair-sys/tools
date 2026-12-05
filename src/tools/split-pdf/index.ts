@@ -1,11 +1,11 @@
 import { Separator } from '@vicons/tabler';
 import { defineTool } from '../tool';
-import { translate } from '@/plugins/i18n.plugin';
+
 
 export const tool = defineTool({
-  name: translate('tools.split-pdf.title'),
+  name: 'Split PDF',
   path: '/split-pdf',
-  description: translate('tools.split-pdf.description'),
+  description: 'Split a PDF file into multiple single-page PDF documents.',
   keywords: ['pdf', 'split', 'divide', 'separate', 'extract'],
   component: () => import('./split-pdf.vue'),
   icon: Separator,

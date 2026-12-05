@@ -1,11 +1,11 @@
 import { AbcRound } from '@vicons/material';
 import { defineTool } from '../tool';
-import { translate } from '@/plugins/i18n.plugin';
+
 
 export const tool = defineTool({
-  name: translate('tools.slice-text.title'),
+  name: 'Slice Text',
   path: '/slice-text',
-  description: translate('tools.slice-text.description'),
+  description: 'Extract a portion of text by start and end positions.',
   keywords: ['slice'],
   component: () => import('./slice-text.vue'),
   icon: AbcRound,

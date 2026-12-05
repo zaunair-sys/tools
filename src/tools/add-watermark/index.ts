@@ -1,11 +1,11 @@
 import { Droplet } from '@vicons/tabler';
 import { defineTool } from '../tool';
-import { translate } from '@/plugins/i18n.plugin';
+
 
 export const tool = defineTool({
-  name: translate('tools.add-watermark.title'),
+  name: 'Add watermark',
   path: '/add-watermark',
-  description: translate('tools.add-watermark.description'),
+  description: 'Add a text watermark to every page of a PDF file with adjustable opacity, rotation, and position.',
   keywords: ['pdf', 'watermark', 'add watermark', 'stamp', 'overlay', 'protect'],
   component: () => import('./add-watermark.vue'),
   icon: Droplet,

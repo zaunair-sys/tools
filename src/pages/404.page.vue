@@ -14,16 +14,16 @@ useHead({ title: 'Page not found - Allinonekit' });
         <icon-mdi:kettle-steam-outline />
       </div>
 
-      <h1>{{ $t('404.notFound') }}</h1>
+      <h1>404 Not Found</h1>
       <p class="not-found-lead">
-        {{ $t('404.sorry') }}
+        Sorry, the page you're looking for doesn't exist.
       </p>
       <p class="not-found-hint">
-        {{ $t('404.maybe') }}
+        Maybe it was moved or removed?
       </p>
 
       <c-button type="primary" round class="not-found-button" to="/">
-        {{ $t('404.backHome') }}
+        Back to home
       </c-button>
     </c-card>
   </div>

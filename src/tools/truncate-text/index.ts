@@ -1,11 +1,11 @@
 import { AbcRound } from '@vicons/material';
 import { defineTool } from '../tool';
-import { translate } from '@/plugins/i18n.plugin';
+
 
 export const tool = defineTool({
-  name: translate('tools.truncate-text.title'),
+  name: 'Truncate Text',
   path: '/truncate-text',
-  description: translate('tools.truncate-text.description'),
+  description: 'Truncate text to a specified length.',
   keywords: ['truncate'],
   component: () => import('./truncate-text.vue'),
   icon: AbcRound,

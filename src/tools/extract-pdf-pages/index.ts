@@ -1,11 +1,11 @@
 import { FileExport } from '@vicons/tabler';
 import { defineTool } from '../tool';
-import { translate } from '@/plugins/i18n.plugin';
+
 
 export const tool = defineTool({
-  name: translate('tools.extract-pdf-pages.title'),
+  name: 'Extract PDF pages',
   path: '/extract-pdf-pages',
-  description: translate('tools.extract-pdf-pages.description'),
+  description: 'Extract specific pages from a PDF file and save them as a new PDF.',
   keywords: ['pdf', 'extract', 'pages', 'extract pages', 'split', 'selection'],
   component: () => import('./extract-pdf-pages.vue'),
   icon: FileExport,

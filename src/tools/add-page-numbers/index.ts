@@ -1,11 +1,11 @@
 import { ListNumbers } from '@vicons/tabler';
 import { defineTool } from '../tool';
-import { translate } from '@/plugins/i18n.plugin';
+
 
 export const tool = defineTool({
-  name: translate('tools.add-page-numbers.title'),
+  name: 'Add page numbers',
   path: '/add-page-numbers',
-  description: translate('tools.add-page-numbers.description'),
+  description: 'Add page numbers to a PDF file with customizable position, format, and starting number.',
   keywords: ['pdf', 'page numbers', 'numbering', 'pagination', 'add page numbers'],
   component: () => import('./add-page-numbers.vue'),
   icon: ListNumbers,

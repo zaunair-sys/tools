@@ -1,11 +1,11 @@
 import { Keyboard } from '@vicons/tabler';
 import { defineTool } from '../tool';
-import { translate } from '@/plugins/i18n.plugin';
+
 
 export const tool = defineTool({
-  name: translate('tools.keycode-info.title'),
+  name: 'Keycode info',
   path: '/keycode-info',
-  description: translate('tools.keycode-info.description'),
+  description: 'Find the javascript keycode, code, location and modifiers of any pressed key.',
   keywords: [
     'keycode',
     'info',

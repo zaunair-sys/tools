@@ -7,16 +7,48 @@ useHead({ title: 'About - Allinonekit' });
 <template>
   <div class="about-page">
     <header class="about-header">
-      <span class="section-label">{{ $t('home.workspace', 'Workspace') }}</span>
-      <h1>{{ $t('about.heading', 'About Allinonekit') }}</h1>
-      <p>{{ $t('about.subtitle', 'A free, open-source toolbox built for people who work with technology.') }}</p>
+      <span class="section-label">Workspace</span>
+      <h1>About Allinonekit</h1>
+      <p>A free, open-source toolbox built for people who work with technology.</p>
     </header>
 
     <c-card class="about-card">
-      <c-markdown :markdown="$t('about.content')" />
+      <c-markdown :markdown="aboutContent" />
     </c-card>
   </div>
 </template>
+
+<script setup lang="ts">
+const aboutContent = `
+# About Allinonekit
+
+Allinonekit is a free, open-source collection of 100+ browser-based tools for developers and IT professionals. All tools run entirely in your browser - no installation required, no data leaves your device.
+
+## What is Allinonekit?
+
+Allinonekit provides a comprehensive toolbox of browser-based tools for developers and IT professionals. From text processing and image manipulation to cryptography and data validation, all tools are designed to run entirely in your browser without any installation.
+
+## How does it work?
+
+All tools run entirely in your browser using JavaScript. No data, inputs, or results are sent to any server. Your privacy is completely protected - everything stays on your device.
+
+## Is it really free?
+
+Yes, completely free. No hidden fees, no premium versions, no trial periods. All tools are free to use, including for commercial purposes.
+
+## Who maintains it?
+
+Allinonekit is developed by Corentin Thomasset and maintained by the open-source community. The project is hosted on GitHub.
+
+## Support the project
+
+Allinonekit is free, but hosting and domains cost money. You can support us via:
+- [Patreon / Buy Me a Coffee](https://www.buymeacoffee.com/cthmsst)
+- Starring on [GitHub](https://github.com/CorentinTh/it-tools)
+- Sharing Allinonekit with colleagues
+- Contributing code or translations
+`;
+</script>
 
 <style scoped lang="less">
 .about-page {

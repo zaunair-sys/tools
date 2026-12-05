@@ -1,11 +1,11 @@
 import { Edit } from '@vicons/tabler';
 import { defineTool } from '../tool';
-import { translate } from '@/plugins/i18n.plugin';
+
 
 export const tool = defineTool({
-  name: translate('tools.html-wysiwyg-editor.title'),
+  name: 'HTML WYSIWYG editor',
   path: '/html-wysiwyg-editor',
-  description: translate('tools.html-wysiwyg-editor.description'),
+  description: 'Online, feature-rich WYSIWYG HTML editor which generates the source code of the content immediately.',
   keywords: ['html', 'wysiwyg', 'editor', 'p', 'ul', 'ol', 'converter', 'live'],
   component: () => import('./html-wysiwyg-editor.vue'),
   icon: Edit,

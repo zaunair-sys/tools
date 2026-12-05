@@ -1,11 +1,11 @@
 import { defineTool } from '../tool';
-import { translate } from '@/plugins/i18n.plugin';
+
 import { World } from '@vicons/tabler';
 
 export const tool = defineTool({
-  name: translate('tools.webpage-to-pdf.title'),
+  name: 'Webpage to PDF',
   path: '/webpage-to-pdf',
-  description: translate('tools.webpage-to-pdf.description'),
+  description: 'Save any webpage as a PDF using your browser\'s built-in print-to-PDF functionality.',
   keywords: ['webpage', 'pdf', 'convert', 'print', 'save'],
   component: () => import('./webpage-to-pdf.vue'),
   icon: World,

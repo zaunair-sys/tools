@@ -1,11 +1,11 @@
 import { Eraser } from '@vicons/tabler';
 import { defineTool } from '../tool';
-import { translate } from '@/plugins/i18n.plugin';
+
 
 export const tool = defineTool({
-  name: translate('tools.redact-pdf.title'),
+  name: 'Redact PDF',
   path: '/redact-pdf',
-  description: translate('tools.redact-pdf.description'),
+  description: 'Search for text in a PDF file and permanently redact it.',
   keywords: ['pdf', 'redact', 'black', 'censor', 'hide', 'remove'],
   component: () => import('./redact-pdf.vue'),
   icon: Eraser,

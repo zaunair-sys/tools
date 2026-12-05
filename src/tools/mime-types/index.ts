@@ -1,11 +1,11 @@
 import { World } from '@vicons/tabler';
 import { defineTool } from '../tool';
-import { translate } from '@/plugins/i18n.plugin';
+
 
 export const tool = defineTool({
-  name: translate('tools.mime-types.title'),
+  name: 'MIME types',
   path: '/mime-types',
-  description: translate('tools.mime-types.description'),
+  description: 'Convert MIME types to file extensions and vice-versa.',
   keywords: ['mime', 'types', 'extension', 'content', 'type'],
   component: () => import('./mime-types.vue'),
   icon: World,

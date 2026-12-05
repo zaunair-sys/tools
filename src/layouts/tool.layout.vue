@@ -29,14 +29,13 @@ const head = computed<HeadObject>(() => ({
   ],
 }));
 useHead(head);
-const { t } = useI18n();
+//
 
 const toolStore = useToolStore();
 
-const i18nKey = computed<string>(() => route.path.trim().replace('/', ''));
 const currentTool = computed(() => toolStore.tools.find(tool => tool.path === route.path));
-const toolTitle = computed<string>(() => formatToolName(t(`tools.${i18nKey.value}.title`, currentTool.value?.name ?? String(route.meta.name))));
-const toolDescription = computed<string>(() => t(`tools.${i18nKey.value}.description`, String(route.meta.description ?? '')));
+const toolTitle = computed<string>(() => formatToolName(currentTool.value?.name ?? String(route.meta.name)));
+const toolDescription = computed<string>(() => String(currentTool.value?.description ?? route.meta.description ?? ''));
 const toolCategory = computed(() => formatToolName(currentTool.value?.category ?? ''));
 const toolIcon = computed<Component | undefined>(() => (currentTool.value?.icon ?? route.meta.icon) as Component | undefined);
 const favoriteTool = computed<Tool>(() => ({ name: String(route.meta.name), path: route.path } as Tool));
@@ -60,6 +59,85 @@ const relatedTools = computed(() =>
     .filter(tool => tool.category === toolCategory.value && tool.path !== route.path)
     .slice(0, 4),
 );
+
+// SEO Content section - category-specific content for search engines
+const seoContent = computed(() => {
+  const category = normalizedCategory.value;
+  const toolName = toolTitle.value.toLowerCase();
+  const baseUrl = 'https://allinonekit.com';
+
+  // Category-specific SEO content
+  const categoryContent: Record<string, { title: string; content: string; keywords: string[] }> = {
+    'crypto': {
+      title: 'Secure Cryptographic Tools',
+      content: 'Allinonekit provides free, browser-based cryptographic tools for developers and security professionals. Generate secure tokens, hash passwords with bcrypt, create UUIDs/ULIDs, encrypt/decrypt data, generate BIP39 mnemonics, HMAC signatures, and RSA key pairs — all running locally in your browser with zero server-side processing.',
+      keywords: ['cryptography', 'encryption', 'hashing', 'password security', 'token generation', 'UUID', 'RSA', 'HMAC', 'BIP39', 'bcrypt']
+    },
+    'pdf tools': {
+      title: 'Free Online PDF Tools',
+      content: 'Process PDFs entirely in your browser with our comprehensive suite of PDF tools. Merge, split, compress, protect, unlock, rotate, sign, redact, OCR, convert, and manipulate PDF documents — no uploads, no registration, complete privacy. All operations run locally using modern web APIs.',
+      keywords: ['PDF editor', 'merge PDF', 'split PDF', 'compress PDF', 'PDF password', 'sign PDF', 'OCR PDF', 'PDF to images', 'images to PDF', 'redact PDF']
+    },
+    'converter': {
+      title: 'Universal Format Converters',
+      content: 'Convert between data formats instantly in your browser. Base64 encoding/decoding, color space conversions, case transformations, date/time formatting, YAML/JSON/TOML/XML interconversion, Markdown to HTML, number base conversions, and more. All conversions happen locally — your data never leaves your device.',
+      keywords: ['format converter', 'base64', 'color converter', 'case converter', 'date converter', 'YAML to JSON', 'TOML to YAML', 'XML to JSON', 'Markdown to HTML', 'number base converter']
+    },
+    'web': {
+      title: 'Web Development Utilities',
+      content: 'Essential tools for web developers — URL encoding/parsing, HTML entity encoding, JWT debugging, MIME type reference, HTTP status codes, user agent parsing, meta tag generation, OTP codes, keycode reference, slugifier, and more. Built for developers, running entirely client-side.',
+      keywords: ['URL encoder', 'URL parser', 'JWT decoder', 'HTML entities', 'HTTP status codes', 'user agent parser', 'meta tag generator', 'OTP generator', 'slugify', 'MIME types']
+    },
+    'images and videos': {
+      title: 'Image & Video Processing Tools',
+      content: 'Generate QR codes (text, URL, email, SMS, WiFi, vCard, WhatsApp), create SVG placeholders, convert media formats, and record from camera — all in your browser. No file uploads, no watermarks, complete privacy for your media processing needs.',
+      keywords: ['QR code generator', 'SVG placeholder', 'media converter', 'camera recorder', 'video to image', 'image converter', 'video converter']
+    },
+    'development': {
+      title: 'Developer Productivity Tools',
+      content: 'Boost your development workflow with Git memo generator, random port generator, crontab expression builder, JSON viewer/minifier, CSV converter, SQL formatter, chmod calculator, Docker Compose converter, XML/YAML formatters, email normalizer, and regex tester/memo — all running locally.',
+      keywords: ['Git tools', 'crontab generator', 'JSON viewer', 'SQL formatter', 'Docker Compose', 'chmod calculator', 'XML formatter', 'YAML viewer', 'regex tester', 'email normalizer']
+    },
+    'network': {
+      title: 'Network Engineering Utilities',
+      content: 'Calculate IPv4 subnets, convert IP addresses, expand IP ranges, generate MAC addresses, lookup MAC vendors, and create IPv6 ULAs. Essential tools for network administrators and developers working with network configurations.',
+      keywords: ['IPv4 subnet calculator', 'IP address converter', 'IP range expander', 'MAC address generator', 'MAC address lookup', 'IPv6 ULA generator', 'network tools']
+    },
+    'math': {
+      title: 'Mathematical Calculators',
+      content: 'Evaluate complex mathematical expressions with functions (sqrt, cos, sin, abs, log, etc.), calculate ETAs, and compute percentages. A powerful math evaluator for developers, engineers, and students running entirely in the browser.',
+      keywords: ['math evaluator', 'expression calculator', 'ETA calculator', 'percentage calculator', 'scientific calculator', 'math functions']
+    },
+    'measurement': {
+      title: 'Measurement & Timing Tools',
+      content: 'Precise chronometer/stopwatch, temperature unit converter, and benchmark builder for performance testing. Accurate timing and measurement utilities that run locally with no external dependencies.',
+      keywords: ['chronometer', 'stopwatch', 'temperature converter', 'benchmark tool', 'performance testing', 'timer']
+    },
+    'text': {
+      title: 'Text Processing & Manipulation Tools',
+      content: 'Comprehensive text toolkit including lorem ipsum generator, text statistics, emoji picker, string obfuscation, text diff, ASCII art, split/join/repeat/reverse/truncate/slice/trim/pad/align/indent lines/words/sentences/paragraphs, find/replace, extract fragments, cleanup, formatting, n-grams, quotes, visual effects, font styles, palindrome checker, fake text, Morse code, shift/replace letters, vowels/consonants, random text, symbols, highlight, alphabet change, rotate/flip, letters/digits, regex text, printf formatting, and more.',
+      keywords: ['text tools', 'lorem ipsum', 'text statistics', 'text diff', 'ASCII art', 'find replace', 'text formatting', 'string manipulation', 'text cleanup', 'Morse code', 'palindrome', 'regex text']
+    },
+    'data': {
+      title: 'Data Validation & Parsing',
+      content: 'Parse and validate phone numbers with international formatting, validate and parse IBAN numbers with country detection. Reliable data validation tools for developers working with international data formats.',
+      keywords: ['phone parser', 'phone formatter', 'IBAN validator', 'IBAN parser', 'international phone numbers', 'bank account validation']
+    },
+  };
+
+  // Find matching category content (case-insensitive partial match)
+  const matchedCategory = Object.keys(categoryContent).find(cat =>
+    category.includes(cat.toLowerCase()) || cat.toLowerCase().includes(category)
+  ) || 'default';
+
+  const defaultContent = {
+    title: 'Free Online Developer Tools',
+    content: `Allinonekit offers 100+ free online tools for developers, engineers, and IT professionals. All tools run entirely in your browser — no sign-up, no tracking, no server-side processing. Your data stays on your device. Categories include cryptography, PDF processing, format conversion, web development, image/video tools, development utilities, network tools, math calculators, measurement tools, text processing, and data validation.`,
+    keywords: ['free online tools', 'developer tools', 'browser-based tools', 'privacy-first', 'no signup', 'allinonekit']
+  };
+
+  return categoryContent[matchedCategory] || defaultContent;
+});
 
 watch(
   () => route.path,
@@ -91,10 +169,10 @@ async function copyToolLink() {
         <div class="tool-hero-content">
           <div class="tool-breadcrumb">
             <router-link to="/">
-              {{ $t('home.workspace', 'Workspace') }}
+              Workspace
             </router-link>
             <span>/</span>
-            <span>{{ toolCategory || $t('home.tools', 'Tools') }}</span>
+            <span>{{ toolCategory || 'Tools' }}</span>
           </div>
 
           <div class="tool-title-row">
@@ -117,7 +195,7 @@ async function copyToolLink() {
           <div class="tool-tags">
             <span class="tool-tag">
               <icon-mdi-shape-outline />
-              {{ toolCategory || $t('home.tools', 'Tools') }}
+              {{ toolCategory || 'Tools' }}
             </span>
             <span class="tool-tag">
               <icon-mdi-lightning-bolt-outline />
@@ -169,14 +247,22 @@ async function copyToolLink() {
       <section v-if="relatedTools.length > 0" class="related-tools">
         <div class="related-heading">
           <div>
-            <span class="section-label">{{ $t('home.workspace', 'Workspace') }}</span>
-            <h2>{{ $t('tool.related', 'Related tools') }}</h2>
+            <span class="section-label">Workspace</span>
+            <h2>Related tools</h2>
           </div>
           <span class="related-count">{{ toolCategory }}</span>
         </div>
         <div class="related-grid">
           <ToolCard v-for="tool in relatedTools" :key="tool.path" :tool="tool" />
         </div>
+      </section>
+
+      <!-- SEO Content Section for Search Engines -->
+      <section class="seo-content-section" aria-labelledby="seo-content-heading">
+        <h2 id="seo-content-heading" class="seo-section-title">
+          {{ seoContent.title }}
+        </h2>
+        <div class="seo-content" v-html="seoContent.content" />
       </section>
     </div>
   </BaseLayout>
@@ -553,6 +639,59 @@ async function copyToolLink() {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
+}
+
+/* SEO Content Section Styles */
+.seo-content-section {
+  margin-top: 48px;
+  padding-top: 32px;
+  border-top: 1px solid var(--app-border);
+}
+
+.seo-section-title {
+  margin: 0 0 16px;
+  color: var(--app-text);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.seo-content {
+  color: var(--app-text-muted);
+  font-size: 14.5px;
+  line-height: 1.75;
+
+  p {
+    margin: 0 0 12px;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  strong {
+    color: var(--app-text);
+    font-weight: 600;
+  }
+
+  a {
+    color: var(--app-primary);
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  ul, ol {
+    margin: 0 0 12px;
+    padding-left: 24px;
+
+    li {
+      margin-bottom: 6px;
+      line-height: 1.65;
+    }
+  }
 }
 
 @media (max-width: 980px) {

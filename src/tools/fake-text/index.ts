@@ -1,11 +1,11 @@
 import { AbcRound } from '@vicons/material';
 import { defineTool } from '../tool';
-import { translate } from '@/plugins/i18n.plugin';
+
 
 export const tool = defineTool({
-  name: translate('tools.fake-text.title'),
+  name: 'Fake Text',
   path: '/fake-text',
-  description: translate('tools.fake-text.description'),
+  description: 'Generate lorem ipsum fake text, unfake it, or check if text is fake.',
   keywords: ['generate-fake-text', 'unfake-text', 'check-fake-text'],
   component: () => import('./fake-text.vue'),
   icon: AbcRound,

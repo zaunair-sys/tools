@@ -1,11 +1,11 @@
 import { AbcRound } from '@vicons/material';
 import { defineTool } from '../tool';
-import { translate } from '@/plugins/i18n.plugin';
+
 
 export const tool = defineTool({
-  name: translate('tools.repeat-text.title'),
+  name: 'Repeat Text',
   path: '/repeat-text',
-  description: translate('tools.repeat-text.description'),
+  description: 'Repeat text a specified number of times.',
   keywords: ['repeat'],
   component: () => import('./repeat-text.vue'),
   icon: AbcRound,

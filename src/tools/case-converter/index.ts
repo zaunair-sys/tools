@@ -1,11 +1,11 @@
 import { LetterCaseToggle } from '@vicons/tabler';
 import { defineTool } from '../tool';
-import { translate } from '@/plugins/i18n.plugin';
+
 
 export const tool = defineTool({
-  name: translate('tools.case-converter.title'),
+  name: 'Case converter',
   path: '/case-converter',
-  description: translate('tools.case-converter.description'),
+  description: 'Transform the case of a string and choose between different formats',
   keywords: [
     'case',
     'converter',

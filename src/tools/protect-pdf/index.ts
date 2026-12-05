@@ -1,11 +1,11 @@
 import { Lock } from '@vicons/tabler';
 import { defineTool } from '../tool';
-import { translate } from '@/plugins/i18n.plugin';
+
 
 export const tool = defineTool({
-  name: translate('tools.protect-pdf.title'),
+  name: 'Protect PDF',
   path: '/protect-pdf',
-  description: translate('tools.protect-pdf.description'),
+  description: 'Encrypt and password-protect a PDF file to restrict access.',
   keywords: ['pdf', 'protect', 'password', 'encrypt', 'secure', 'lock'],
   component: () => import('./protect-pdf.vue'),
   icon: Lock,

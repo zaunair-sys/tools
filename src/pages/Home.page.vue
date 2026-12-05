@@ -46,32 +46,32 @@ function onUpdateFavoriteTools() {
       <div class="hero-copy">
         <div class="hero-eyebrow">
           <span class="hero-dot" />
-          {{ $t('home.hero.opensource', 'Open source') }} · {{ toolStore.tools.length }} {{ $t('home.tools', 'tools') }} · {{ categoryCount }} {{ $t('home.hero.categories', 'categories') }}
+          Open source · {{ toolStore.tools.length }} tools · {{ categoryCount }} categories
         </div>
 
         <h1>
-          {{ $t('home.hero.titleLine1', 'Every tool you need.') }}
-          <span>{{ $t('home.hero.titleLine2', 'Right at your fingertips.') }}</span>
+          Every tool you need.
+          <span>Right at your fingertips.</span>
         </h1>
 
         <p class="hero-subtitle">
-          {{ $t('home.hero.subtitle', 'Fast, private utilities for developers and IT professionals. No sign-up, no tracking, just tools that work — right in your browser.') }}
+          Fast, private utilities for developers and IT professionals. No sign-up, no tracking, just tools that work — right in your browser.
         </p>
 
         <div class="hero-actions">
           <button class="hero-primary" type="button" @click="scrollToTools">
-            {{ $t('home.hero.explore', 'Explore all tools') }}
+            Explore all tools
             <icon-mdi-arrow-right />
           </button>
           <router-link class="hero-secondary" to="/about">
-            {{ $t('home.hero.learnMore', 'Learn more') }}
+            Learn more
           </router-link>
         </div>
 
         <div class="hero-features">
-          <span><icon-mdi-check-circle-outline /> {{ $t('home.hero.local', 'Runs locally') }}</span>
-          <span><icon-mdi-shield-check-outline /> {{ $t('home.hero.private', 'Privacy first') }}</span>
-          <span>{{ $t('home.hero.opensource', 'Open source') }}</span>
+          <span><icon-mdi-check-circle-outline /> Runs locally</span>
+          <span><icon-mdi-shield-check-outline /> Privacy first</span>
+          <span>Open source</span>
         </div>
       </div>
 
@@ -83,7 +83,7 @@ function onUpdateFavoriteTools() {
             <div class="window-dots">
               <span /><span /><span />
             </div>
-            <span class="window-title">{{ $t('home.hero.windowTitle', 'base64-string-converter') }}</span>
+            <span class="window-title">base64-string-converter</span>
             <span class="window-menu">•••</span>
           </div>
 
@@ -117,17 +117,17 @@ function onUpdateFavoriteTools() {
 
           <div class="window-footer">
             <span class="status-dot" />
-            {{ $t('home.hero.windowFooter', 'Ready · Runs in your browser') }}
+            Ready · Runs in your browser
           </div>
         </div>
 
         <div class="visual-badge badge-private">
           <icon-mdi-shield-check-outline />
-          <span>{{ $t('home.hero.private', 'Privacy first') }}</span>
+          <span>Privacy first</span>
         </div>
         <div class="visual-badge badge-instant">
           <icon-mdi-check-circle-outline />
-          <span>{{ $t('home.hero.instant', 'Instant results') }}</span>
+          <span>Instant results</span>
         </div>
       </div>
     </section>
@@ -135,10 +135,10 @@ function onUpdateFavoriteTools() {
     <section id="tools" class="tools-section">
       <div class="section-heading">
         <div>
-          <span class="section-label">{{ $t('home.categories.allTools') }}</span>
-          <h2>{{ $t('home.explore.title', 'Explore the toolbox') }}</h2>
+          <span class="section-label">Browse tools</span>
+          <h2>Explore the toolbox</h2>
         </div>
-        <span class="tools-count">{{ toolStore.tools.length }} {{ $t('home.tools', 'tools') }}</span>
+        <span class="tools-count">{{ toolStore.tools.length }} tools</span>
       </div>
 
       <div class="category-filters pretty-scrollbar">
@@ -149,7 +149,7 @@ function onUpdateFavoriteTools() {
           :aria-pressed="activeCategory === null"
           @click="selectCategory(null)"
         >
-          {{ $t('home.all', 'All tools') }}
+          All tools
         </button>
         <button
           v-for="category in toolStore.toolsByCategory"
@@ -166,31 +166,35 @@ function onUpdateFavoriteTools() {
       </div>
 
       <div v-if="config.showBanner && activeCategory === null" class="banner-wrapper">
-        <ColoredCard :title="$t('home.follow.title')" :icon="IconHeart">
-          {{ $t('home.follow.p1') }}
+        <ColoredCard :title="Follow the project" :icon="IconHeart">
+          Allinonekit is 100% free and open-source. We have no venture capital, no corporate sponsors, and no mandatory fees. The project is sustained by:
+          <ul>
+            <li>Voluntary donations — [Buy Me a Coffee](https://www.buymeacoffee.com/cthmsst), GitHub Sponsors</li>
+            <li>Affiliate commissions — occasional affiliate links (disclosed below)</li>
+            <li>Personal investment — maintainer's time and hosting costs</li>
+          </ul>
           <a
             href="https://github.com/CorentinTh/it-tools"
             rel="noopener"
             target="_blank"
-            :aria-label="$t('home.follow.githubRepository')"
           >GitHub</a>
-          {{ $t('home.follow.p2') }}
+          Affiliate relationships help support development at no extra cost to you.
           <a
             href="https://x.com/ittoolsdottech"
             rel="noopener"
             target="_blank"
-            :aria-label="$t('home.follow.twitterXAccount')"
+            aria-label="Twitter: @ittoolsdottech"
           >X</a>.
-          {{ $t('home.follow.thankYou') }}
+          Support the project.
         </ColoredCard>
       </div>
 
       <template v-if="activeCategory === null">
         <div v-if="toolStore.recentTools.length > 0" class="tool-section">
           <div class="tool-section-title">
-            <h3>{{ $t('home.recent', 'Recently used') }}</h3>
+            <h3>Recently used</h3>
             <c-button variant="text" size="small" class="clear-recent" @click="toolStore.clearRecentTools()">
-              {{ $t('home.clear', 'Clear') }}
+              Clear
             </c-button>
           </div>
           <div class="tools-grid">
@@ -201,8 +205,8 @@ function onUpdateFavoriteTools() {
         <transition name="height">
           <div v-if="toolStore.favoriteTools.length > 0" class="tool-section">
             <div class="tool-section-title">
-              <h3>{{ $t('home.categories.favoriteTools') }}</h3>
-              <c-tooltip :tooltip="$t('home.categories.favoritesDndToolTip')">
+              <h3>Favorite tools</h3>
+              <c-tooltip :tooltip="Toggle to reorder via drag and drop">
                 <n-icon :component="IconDragDrop" size="17" />
               </c-tooltip>
             </div>
@@ -222,8 +226,8 @@ function onUpdateFavoriteTools() {
 
         <div v-if="toolStore.newTools.length > 0" class="tool-section">
           <div class="tool-section-title">
-            <h3>{{ $t('home.categories.newestTools') }}</h3>
-            <span class="section-pill">{{ $t('home.new', 'New') }}</span>
+            <h3>Newest tools</h3>
+            <span class="section-pill">New</span>
           </div>
           <div class="tools-grid">
             <ToolCard v-for="tool in toolStore.newTools" :key="tool.name" :tool="tool" />

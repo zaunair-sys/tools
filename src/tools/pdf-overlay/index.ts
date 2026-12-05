@@ -1,11 +1,11 @@
 import { defineTool } from '../tool';
-import { translate } from '@/plugins/i18n.plugin';
+
 import { LayersIntersect } from '@vicons/tabler';
 
 export const tool = defineTool({
-  name: translate('tools.pdf-overlay.title'),
+  name: 'PDF overlay',
   path: '/pdf-overlay',
-  description: translate('tools.pdf-overlay.description'),
+  description: 'Overlay one PDF onto another. Choose how overlay pages map to base pages.',
   keywords: ['pdf', 'overlay', 'merge', 'superimpose', 'combine'],
   component: () => import('./pdf-overlay.vue'),
   icon: LayersIntersect,

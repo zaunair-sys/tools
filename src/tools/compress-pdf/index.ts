@@ -1,11 +1,11 @@
 import { FileZip } from '@vicons/tabler';
 import { defineTool } from '../tool';
-import { translate } from '@/plugins/i18n.plugin';
+
 
 export const tool = defineTool({
-  name: translate('tools.compress-pdf.title'),
+  name: 'Compress PDF',
   path: '/compress-pdf',
-  description: translate('tools.compress-pdf.description'),
+  description: 'Compress PDF files by reducing image sizes and removing unnecessary data.',
   keywords: ['pdf', 'compress', 'reduce', 'size', 'compact', 'optimize'],
   component: () => import('./compress-pdf.vue'),
   icon: FileZip,

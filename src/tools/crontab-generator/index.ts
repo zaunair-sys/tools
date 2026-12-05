@@ -1,11 +1,11 @@
 import { Alarm } from '@vicons/tabler';
 import { defineTool } from '../tool';
-import { translate } from '@/plugins/i18n.plugin';
+
 
 export const tool = defineTool({
-  name: translate('tools.crontab-generator.title'),
+  name: 'Crontab generator',
   path: '/crontab-generator',
-  description: translate('tools.crontab-generator.description'),
+  description: 'Validate and generate crontab and get the human-readable description of the cron schedule.',
   keywords: [
     'crontab',
     'generator',

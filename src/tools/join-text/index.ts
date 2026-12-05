@@ -1,11 +1,11 @@
 import { AbcRound } from '@vicons/material';
 import { defineTool } from '../tool';
-import { translate } from '@/plugins/i18n.plugin';
+
 
 export const tool = defineTool({
-  name: translate('tools.join-text.title'),
+  name: 'Join Text',
   path: '/join-text',
-  description: translate('tools.join-text.description'),
+  description: 'Join lines of text with a delimiter.',
   keywords: ['join'],
   component: () => import('./join-text.vue'),
   icon: AbcRound,

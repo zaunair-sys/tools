@@ -1,11 +1,11 @@
 import { Code } from '@vicons/tabler';
 import { defineTool } from '../tool';
-import { translate } from '@/plugins/i18n.plugin';
+
 
 export const tool = defineTool({
-  name: translate('tools.xml-formatter.title'),
+  name: 'XML formatter',
   path: '/xml-formatter',
-  description: translate('tools.xml-formatter.description'),
+  description: 'Prettify your XML string into a friendly, human-readable format.',
   keywords: ['xml', 'prettify', 'format'],
   component: () => import('./xml-formatter.vue'),
   icon: Code,

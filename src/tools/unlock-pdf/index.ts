@@ -1,11 +1,11 @@
 import { LockOpen } from '@vicons/tabler';
 import { defineTool } from '../tool';
-import { translate } from '@/plugins/i18n.plugin';
+
 
 export const tool = defineTool({
-  name: translate('tools.unlock-pdf.title'),
+  name: 'Unlock PDF',
   path: '/unlock-pdf',
-  description: translate('tools.unlock-pdf.description'),
+  description: 'Remove password protection from an encrypted PDF file.',
   keywords: ['pdf', 'unlock', 'password', 'decrypt', 'remove password'],
   component: () => import('./unlock-pdf.vue'),
   icon: LockOpen,

@@ -1,11 +1,11 @@
 import { AbcRound } from '@vicons/material';
 import { defineTool } from '../tool';
-import { translate } from '@/plugins/i18n.plugin';
+
 
 export const tool = defineTool({
-  name: translate('tools.highlight-tool.title'),
+  name: 'Highlight Text',
   path: '/highlight-tool',
-  description: translate('tools.highlight-tool.description'),
+  description: 'Highlight letters, words, patterns, sentences. Visualize structure.',
   keywords: ['highlight-letters', 'highlight-words', 'highlight-patterns', 'highlight-sentences', 'visualize-structure'],
   component: () => import('./highlight-tool.vue'),
   icon: AbcRound,

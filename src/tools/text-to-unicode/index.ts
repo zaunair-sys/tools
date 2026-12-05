@@ -1,11 +1,11 @@
 import { TextWrap } from '@vicons/tabler';
 import { defineTool } from '../tool';
-import { translate } from '@/plugins/i18n.plugin';
+
 
 export const tool = defineTool({
-  name: translate('tools.text-to-unicode.title'),
+  name: 'Text to Unicode',
   path: '/text-to-unicode',
-  description: translate('tools.text-to-unicode.description'),
+  description: 'Parse and convert text to unicode and vice-versa',
   keywords: ['text', 'to', 'unicode'],
   component: () => import('./text-to-unicode.vue'),
   icon: TextWrap,

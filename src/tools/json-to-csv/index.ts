@@ -1,11 +1,11 @@
 import { List } from '@vicons/tabler';
 import { defineTool } from '../tool';
-import { translate } from '@/plugins/i18n.plugin';
+
 
 export const tool = defineTool({
-  name: translate('tools.json-to-csv.title'),
+  name: 'JSON to CSV',
   path: '/json-to-csv',
-  description: translate('tools.json-to-csv.description'),
+  description: 'Convert JSON to CSV with automatic header detection.',
   keywords: ['json', 'to', 'csv', 'convert'],
   component: () => import('./json-to-csv.vue'),
   icon: List,

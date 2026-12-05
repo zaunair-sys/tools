@@ -1,11 +1,11 @@
 import { MoodSmile } from '@vicons/tabler';
 import { defineTool } from '../tool';
-import { translate } from '@/plugins/i18n.plugin';
+
 
 export const tool = defineTool({
-  name: translate('tools.emoji-picker.title'),
+  name: 'Emoji picker',
   path: '/emoji-picker',
-  description: translate('tools.emoji-picker.description'),
+  description: 'Copy and paste emojis easily and get the unicode and code points value of each emoji.',
   keywords: ['emoji', 'picker', 'unicode', 'copy', 'paste'],
   component: () => import('./emoji-picker.vue'),
   icon: MoodSmile,

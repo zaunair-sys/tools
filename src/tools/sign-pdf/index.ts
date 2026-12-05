@@ -1,11 +1,11 @@
 import { Signature } from '@vicons/tabler';
 import { defineTool } from '../tool';
-import { translate } from '@/plugins/i18n.plugin';
+
 
 export const tool = defineTool({
-  name: translate('tools.sign-pdf.title'),
+  name: 'Sign PDF',
   path: '/sign-pdf',
-  description: translate('tools.sign-pdf.description'),
+  description: 'Draw or upload your signature and add it to any page of a PDF file.',
   keywords: ['pdf', 'sign', 'signature', 'draw', 'canvas'],
   component: () => import('./sign-pdf.vue'),
   icon: Signature,

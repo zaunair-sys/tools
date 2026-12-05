@@ -1,11 +1,11 @@
 import { Math } from '@vicons/tabler';
 import { defineTool } from '../tool';
-import { translate } from '@/plugins/i18n.plugin';
+
 
 export const tool = defineTool({
-  name: translate('tools.math-evaluator.title'),
+  name: 'Math evaluator',
   path: '/math-evaluator',
-  description: translate('tools.math-evaluator.description'),
+  description: 'A calculator for evaluating mathematical expressions. You can use functions like sqrt, cos, sin, abs, etc.',
   keywords: [
     'math',
     'evaluator',

@@ -1,11 +1,11 @@
 import { AbcRound } from '@vicons/material';
 import { defineTool } from '../tool';
-import { translate } from '@/plugins/i18n.plugin';
+
 
 export const tool = defineTool({
-  name: translate('tools.rotate-flip.title'),
+  name: 'Rotate / Flip Text',
   path: '/rotate-flip',
-  description: translate('tools.rotate-flip.description'),
+  description: 'Rotate text or flip it vertically.',
   keywords: ['rotate', 'flip'],
   component: () => import('./rotate-flip.vue'),
   icon: AbcRound,

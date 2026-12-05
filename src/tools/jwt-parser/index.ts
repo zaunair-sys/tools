@@ -1,11 +1,11 @@
 import { Key } from '@vicons/tabler';
 import { defineTool } from '../tool';
-import { translate } from '@/plugins/i18n.plugin';
+
 
 export const tool = defineTool({
-  name: translate('tools.jwt-parser.title'),
+  name: 'JWT parser',
   path: '/jwt-parser',
-  description: translate('tools.jwt-parser.description'),
+  description: 'Parse and decode your JSON Web Token (jwt) and display its content.',
   keywords: [
     'jwt',
     'parser',
