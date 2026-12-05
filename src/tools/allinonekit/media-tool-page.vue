@@ -150,46 +150,58 @@ const mode = computed(() => route.path);
 const config = computed(() => configs[mode.value] ?? configs['/image-converter']);
 const kind = computed(() => config.value.kind);
 
-const file = ref<File | null>(null);
-const sourceUrl = ref('');
-const outputUrl = ref('');
-const outputName = ref('');
+interface MediaItem {
+  id: string
+  file: File
+  sourceUrl: string
+  duration: number
+  dimensions: { width: number; height: number }
+  outputUrl: string
+  outputObjectUrl: string
+  outputName: string
+  status: 'ready' | 'processing' | 'done' | 'error'
+  error: string
+}
+
+const items = ref<MediaItem[]>([]);
+const activeId = ref('');
 const outputFormat = ref('png');
 const imageQuality = ref(92);
 const videoBitrate = ref(4);
 const seconds = ref(1);
-const duration = ref(0);
-const dimensions = ref({ width: 0, height: 0 });
-const busy = ref(false);
 const dragging = ref(false);
 const error = ref('');
 
-let outputObjectUrl = '';
+let itemSeq = 0;
 
-const fileSize = computed(() => (file.value ? formatBytes(file.value.size) : ''));
-const fileType = computed(() => file.value?.type || 'Unknown type');
+const activeItem = computed(() => items.value.find(item => item.id === activeId.value) ?? items.value[0] ?? null);
+const busy = computed(() => items.value.some(item => item.status === 'processing'));
+const doneItems = computed(() => items.value.filter(item => item.status === 'done' && item.outputUrl));
 const sourceFormat = computed(() => {
-  const fromName = file.value?.name.match(/\.([^.]+)$/)?.[1];
-  const fromMime = file.value?.type.split('/')[1]?.split(';')[0];
+  const item = activeItem.value;
+  const fromName = item?.file.name.match(/\.([^.]+)$/)?.[1];
+  const fromMime = item?.file.type.split('/')[1]?.split(';')[0];
   return canonicalFormat(fromName || fromMime || '', kind.value);
 });
 const availableFormats = computed(() => config.value.formats.filter(format => format !== sourceFormat.value));
-const stage = computed(() => (outputUrl.value ? 3 : file.value ? 2 : 1));
-const resolution = computed(() => dimensions.value.width && dimensions.value.height ? `${dimensions.value.width} × ${dimensions.value.height}` : '');
+const stage = computed(() => (doneItems.value.length > 0 ? 3 : items.value.length > 0 ? 2 : 1));
+const duration = computed(() => activeItem.value?.duration ?? 0);
+const resolution = computed(() => {
+  const dimensions = activeItem.value?.dimensions;
+  return dimensions && dimensions.width && dimensions.height ? `${dimensions.width} × ${dimensions.height}` : '';
+});
 
 watch(mode, () => {
-  clearFile();
+  clearAll();
   outputFormat.value = config.value.formats[0] ?? '';
   imageQuality.value = 92;
   videoBitrate.value = 4;
   seconds.value = 1;
-  duration.value = 0;
   error.value = '';
 }, { immediate: true });
 
 onBeforeUnmount(() => {
-  revokeSourceUrl();
-  revokeOutputUrl();
+  clearAll();
 });
 
 function canonicalFormat(value: string, mediaKind = kind.value) {
@@ -235,38 +247,50 @@ function formatDuration(value: number) {
   return `${minutes}:${String(remainder).padStart(2, '0')}`;
 }
 
-function revokeSourceUrl() {
-  if (sourceUrl.value) {
-    URL.revokeObjectURL(sourceUrl.value);
-    sourceUrl.value = '';
+function revokeOutput(item: MediaItem) {
+  if (item.outputObjectUrl) {
+    URL.revokeObjectURL(item.outputObjectUrl);
+    item.outputObjectUrl = '';
   }
+  item.outputUrl = '';
+  item.outputName = '';
 }
 
-function revokeOutputUrl() {
-  if (outputObjectUrl) {
-    URL.revokeObjectURL(outputObjectUrl);
-    outputObjectUrl = '';
+function removeItem(id: string) {
+  const index = items.value.findIndex(item => item.id === id);
+  if (index === -1) {
+    return;
   }
+
+  const [item] = items.value.splice(index, 1);
+  URL.revokeObjectURL(item.sourceUrl);
+  revokeOutput(item);
+
+  if (activeId.value === id) {
+    activeId.value = items.value[0]?.id ?? '';
+  }
+
+  ensureOutputFormat();
 }
 
-function resetOutput() {
-  revokeOutputUrl();
-  outputUrl.value = '';
-  outputName.value = '';
-}
-
-function clearFile() {
-  revokeSourceUrl();
-  resetOutput();
-  file.value = null;
-  duration.value = 0;
-  dimensions.value = { width: 0, height: 0 };
+function clearAll() {
+  items.value.forEach((item) => {
+    URL.revokeObjectURL(item.sourceUrl);
+    revokeOutput(item);
+  });
+  items.value = [];
+  activeId.value = '';
   dragging.value = false;
   error.value = '';
 }
 
-function loadSourceMeta() {
-  const url = sourceUrl.value;
+function setActive(id: string) {
+  activeId.value = id;
+  ensureOutputFormat();
+}
+
+function loadSourceMeta(item: MediaItem) {
+  const url = item.sourceUrl;
 
   if (!url) {
     return;
@@ -275,8 +299,8 @@ function loadSourceMeta() {
   if (kind.value === 'image') {
     const image = new Image();
     image.onload = () => {
-      if (sourceUrl.value === url) {
-        dimensions.value = { width: image.naturalWidth, height: image.naturalHeight };
+      if (items.value.includes(item)) {
+        item.dimensions = { width: image.naturalWidth, height: image.naturalHeight };
       }
     };
     image.src = url;
@@ -287,40 +311,65 @@ function loadSourceMeta() {
   media.preload = 'metadata';
   media.muted = true;
   media.onloadedmetadata = () => {
-    if (sourceUrl.value !== url) {
+    if (!items.value.includes(item)) {
       return;
     }
 
-    duration.value = media.duration || 0;
+    item.duration = media.duration || 0;
     if (kind.value !== 'audio') {
       const video = media as HTMLVideoElement;
-      dimensions.value = { width: video.videoWidth, height: video.videoHeight };
+      item.dimensions = { width: video.videoWidth, height: video.videoHeight };
     }
   };
   media.src = url;
 }
 
-function setFile(nextFile?: File) {
-  if (!nextFile) {
+function addFiles(list: FileList | File[] | null | undefined) {
+  if (!list) {
     return;
   }
 
-  clearFile();
-  file.value = nextFile;
-  sourceUrl.value = URL.createObjectURL(nextFile);
+  const incoming = Array.from(list);
+  if (incoming.length === 0) {
+    return;
+  }
+
+  error.value = '';
+
+  for (const nextFile of incoming) {
+    const item: MediaItem = {
+      id: `media-${++itemSeq}`,
+      file: nextFile,
+      sourceUrl: URL.createObjectURL(nextFile),
+      duration: 0,
+      dimensions: { width: 0, height: 0 },
+      outputUrl: '',
+      outputObjectUrl: '',
+      outputName: '',
+      status: 'ready',
+      error: '',
+    };
+
+    items.value.push(item);
+    loadSourceMeta(item);
+  }
+
+  if (!activeId.value) {
+    activeId.value = items.value[0]?.id ?? '';
+  }
+
   ensureOutputFormat();
-  loadSourceMeta();
 }
 
 function onFileChange(event: Event) {
   const input = event.target as HTMLInputElement;
-  setFile(input.files?.[0]);
+  addFiles(input.files);
   input.value = '';
 }
 
 function onDrop(event: DragEvent) {
   dragging.value = false;
-  setFile(event.dataTransfer?.files?.[0]);
+  addFiles(event.dataTransfer?.files);
 }
 
 function downloadUrl(url: string, name: string) {
@@ -328,6 +377,20 @@ function downloadUrl(url: string, name: string) {
   link.href = url;
   link.download = name;
   link.click();
+}
+
+function downloadItem(item: MediaItem) {
+  if (!item.outputUrl) {
+    return;
+  }
+
+  downloadUrl(item.outputUrl, item.outputName);
+}
+
+function downloadAll() {
+  doneItems.value.forEach((item) => {
+    downloadItem(item);
+  });
 }
 
 function resolvedImageMimeType() {
@@ -376,12 +439,17 @@ function extensionForMime(mimeType: string) {
   return subtype;
 }
 
-async function convertImage() {
+function outputFileName(item: MediaItem, extension: string) {
+  const base = item.file.name.replace(/\.[^.]+$/, '') || 'converted';
+  return `${base}.${extension}`;
+}
+
+async function convertImage(item: MediaItem) {
   const image = new Image();
   await new Promise<void>((resolve, reject) => {
     image.onload = () => resolve();
     image.onerror = () => reject(new Error('Could not load the image.'));
-    image.src = sourceUrl.value;
+    image.src = item.sourceUrl;
   });
 
   const canvas = document.createElement('canvas');
@@ -389,11 +457,11 @@ async function convertImage() {
   canvas.height = image.naturalHeight;
   canvas.getContext('2d')?.drawImage(image, 0, 0);
   const mimeType = resolvedImageMimeType();
-  outputUrl.value = canvas.toDataURL(mimeType, imageQuality.value / 100);
-  outputName.value = `converted.${extensionForMime(mimeType)}`;
+  item.outputUrl = canvas.toDataURL(mimeType, imageQuality.value / 100);
+  item.outputName = outputFileName(item, extensionForMime(mimeType));
 }
 
-async function captureVideoFrame() {
+async function captureVideoFrame(item: MediaItem) {
   const video = document.createElement('video');
   video.preload = 'metadata';
   video.muted = true;
@@ -401,11 +469,11 @@ async function captureVideoFrame() {
   await new Promise<void>((resolve, reject) => {
     video.onloadedmetadata = () => resolve();
     video.onerror = () => reject(new Error('Could not load the video.'));
-    video.src = sourceUrl.value;
+    video.src = item.sourceUrl;
   });
 
-  seconds.value = Math.min(Math.max(0, seconds.value), video.duration || 0);
-  video.currentTime = seconds.value;
+  const frameTime = Math.min(Math.max(0, seconds.value), video.duration || 0);
+  video.currentTime = frameTime;
   await new Promise<void>((resolve) => {
     video.onseeked = () => resolve();
   });
@@ -415,17 +483,17 @@ async function captureVideoFrame() {
   canvas.height = video.videoHeight;
   canvas.getContext('2d')?.drawImage(video, 0, 0, canvas.width, canvas.height);
   const mimeType = resolvedImageMimeType();
-  outputUrl.value = canvas.toDataURL(mimeType, imageQuality.value / 100);
-  outputName.value = `frame.${extensionForMime(mimeType)}`;
+  item.outputUrl = canvas.toDataURL(mimeType, imageQuality.value / 100);
+  item.outputName = outputFileName(item, extensionForMime(mimeType));
 }
 
-async function convertMedia() {
+async function convertMedia(item: MediaItem) {
   if (typeof MediaRecorder === 'undefined') {
     throw new TypeError('MediaRecorder is not supported in this browser.');
   }
 
   const media = document.createElement(kind.value === 'audio' ? 'audio' : 'video') as HTMLMediaElement & { captureStream: () => MediaStream };
-  media.src = sourceUrl.value;
+  media.src = item.sourceUrl;
   media.controls = false;
   media.muted = true;
 
@@ -460,11 +528,10 @@ async function convertMedia() {
 
   const stopped = new Promise<void>((resolve) => {
     recorder.onstop = () => {
-      const blob = new Blob(chunks, { type: mimeType || file.value?.type || 'application/octet-stream' });
-      revokeOutputUrl();
-      outputObjectUrl = URL.createObjectURL(blob);
-      outputUrl.value = outputObjectUrl;
-      outputName.value = `converted.${extensionForMime(mimeType || file.value?.type || '')}`;
+      const blob = new Blob(chunks, { type: mimeType || item.file.type || 'application/octet-stream' });
+      item.outputObjectUrl = URL.createObjectURL(blob);
+      item.outputUrl = item.outputObjectUrl;
+      item.outputName = outputFileName(item, extensionForMime(mimeType || item.file.type || ''));
       resolve();
     };
   });
@@ -478,31 +545,40 @@ async function convertMedia() {
   await stopped;
 }
 
-async function convert() {
-  if (!file.value || !sourceUrl.value) {
-    return;
-  }
-
-  busy.value = true;
-  error.value = '';
-  resetOutput();
+async function convertItem(item: MediaItem) {
+  item.error = '';
+  revokeOutput(item);
+  item.status = 'processing';
 
   try {
     if (kind.value === 'image') {
-      await convertImage();
+      await convertImage(item);
     }
     else if (kind.value === 'frame') {
-      await captureVideoFrame();
+      await captureVideoFrame(item);
     }
     else {
-      await convertMedia();
+      await convertMedia(item);
     }
+
+    item.status = 'done';
   }
   catch (e) {
-    error.value = e instanceof Error ? e.message : 'Conversion failed.';
+    item.error = e instanceof Error ? e.message : 'Conversion failed.';
+    item.status = 'error';
   }
-  finally {
-    busy.value = false;
+}
+
+async function convertAll() {
+  if (items.value.length === 0) {
+    return;
+  }
+
+  error.value = '';
+  const targets = [...items.value];
+
+  for (const item of targets) {
+    await convertItem(item);
   }
 }
 </script>
@@ -569,30 +645,54 @@ async function convert() {
 
             <label
               class="upload-zone"
-              :class="{ active: dragging, filled: !!file }"
+              :class="{ active: dragging, filled: items.length > 0 }"
               @dragover.prevent="dragging = true"
               @dragleave.prevent="dragging = false"
               @drop.prevent="onDrop"
             >
-              <input type="file" :accept="config.accept" :disabled="busy" @change="onFileChange">
+              <input type="file" :accept="config.accept" :disabled="busy" multiple @change="onFileChange">
               <span class="upload-icon">
                 <icon-mdi-cloud-upload-outline />
               </span>
-              <strong>{{ file ? 'Replace file' : 'Drop your file here' }}</strong>
+              <strong>{{ items.length ? 'Add more files' : 'Drop your files here' }}</strong>
               <span>or click to browse from your device</span>
             </label>
 
-            <div v-if="file" class="file-card">
-              <div class="file-card-icon">
-                <icon-mdi-file-outline />
+            <div v-if="items.length" class="file-list">
+              <div class="file-list-head">
+                <span>{{ items.length }} file{{ items.length > 1 ? 's' : '' }} selected</span>
+                <button type="button" class="text-action" :disabled="busy" @click="clearAll">
+                  Clear all
+                </button>
               </div>
-              <div class="file-card-copy">
-                <strong>{{ file.name }}</strong>
-                <span>{{ fileSize }} · {{ fileType }}</span>
+
+              <div
+                v-for="item in items"
+                :key="item.id"
+                class="file-card"
+                :class="{ active: item.id === activeItem?.id }"
+                role="button"
+                tabindex="0"
+                @click="setActive(item.id)"
+                @keydown.enter="setActive(item.id)"
+              >
+                <div class="file-card-icon">
+                  <icon-mdi-file-outline />
+                </div>
+                <div class="file-card-copy">
+                  <strong>{{ item.file.name }}</strong>
+                  <span>
+                    {{ formatBytes(item.file.size) }} · {{ item.file.type || 'Unknown type' }}
+                    <template v-if="item.status === 'processing'"> · Processing…</template>
+                    <template v-else-if="item.status === 'done'"> · Ready</template>
+                    <template v-else-if="item.status === 'error'"> · Failed</template>
+                  </span>
+                  <span v-if="item.error" class="file-error">{{ item.error }}</span>
+                </div>
+                <button type="button" class="icon-action" :disabled="busy" @click.stop="removeItem(item.id)">
+                  <icon-mdi-close />
+                </button>
               </div>
-              <button type="button" class="icon-action" :disabled="busy" @click="clearFile">
-                <icon-mdi-close />
-              </button>
             </div>
           </section>
 
@@ -651,10 +751,10 @@ async function convert() {
               <input v-model.number="videoBitrate" type="range" min="0.5" max="8" step="0.5">
             </div>
 
-            <button type="button" class="convert-button" :disabled="!file || busy" @click="convert">
+            <button type="button" class="convert-button" :disabled="!items.length || busy" @click="convertAll">
               <icon-mdi-cog-outline v-if="busy" class="spin" />
               <icon-mdi-arrow-right v-else />
-              {{ busy ? 'Processing media...' : config.action }}
+              {{ busy ? 'Processing media...' : items.length > 1 ? 'Convert all selected files' : config.action }}
             </button>
 
             <div class="support-note">
@@ -674,10 +774,10 @@ async function convert() {
               </div>
             </div>
 
-            <div class="preview-stage" :class="{ empty: !sourceUrl }">
-              <img v-if="kind === 'image' && sourceUrl" :src="sourceUrl" alt="Source image preview">
-              <audio v-else-if="kind === 'audio' && sourceUrl" :src="sourceUrl" controls />
-              <video v-else-if="sourceUrl" :src="sourceUrl" controls />
+            <div class="preview-stage" :class="{ empty: !activeItem }">
+              <img v-if="kind === 'image' && activeItem" :src="activeItem.sourceUrl" alt="Source image preview">
+              <audio v-else-if="kind === 'audio' && activeItem" :src="activeItem.sourceUrl" controls />
+              <video v-else-if="activeItem" :src="activeItem.sourceUrl" controls />
               <div v-else class="preview-empty">
                 <icon-mdi-play-circle-outline />
                 <p>Your preview appears here after upload.</p>
@@ -692,6 +792,7 @@ async function convert() {
               <span>{{ resolution || 'No dimensions' }}</span>
               <span>{{ duration ? formatDuration(duration) : 'No duration' }}</span>
               <span>{{ outputFormat.toUpperCase() }} output</span>
+              <span v-if="activeItem">{{ activeItem.file.name }}</span>
             </div>
           </section>
 
@@ -700,34 +801,40 @@ async function convert() {
             <p>{{ error }}</p>
           </div>
 
-          <section v-if="outputUrl" class="studio-panel output-panel">
+          <section v-if="doneItems.length" class="studio-panel output-panel">
             <div class="panel-heading">
               <span>04</span>
               <div>
                 <h3>Export ready</h3>
-                <p>Your converted file is ready to save.</p>
+                <p>{{ doneItems.length }} file{{ doneItems.length > 1 ? 's' : '' }} ready to save.</p>
               </div>
             </div>
 
-            <div class="output-stage">
-              <img v-if="kind === 'image' || kind === 'frame'" :src="outputUrl" alt="Converted output preview">
-              <audio v-else-if="kind === 'audio'" :src="outputUrl" controls />
-              <video v-else :src="outputUrl" controls />
+            <div class="output-list">
+              <div v-for="item in doneItems" :key="item.id" class="output-item">
+                <div class="output-thumb">
+                  <img v-if="kind === 'image' || kind === 'frame'" :src="item.outputUrl" alt="Converted output preview">
+                  <icon-mdi-music-note-outline v-else-if="kind === 'audio'" />
+                  <icon-mdi-video-outline v-else />
+                </div>
+                <div class="output-copy">
+                  <strong>{{ item.outputName }}</strong>
+                  <span>
+                    <icon-mdi-check-circle-outline />
+                    Processed locally
+                  </span>
+                </div>
+                <button type="button" class="download-button" @click="downloadItem(item)">
+                  <icon-mdi-download />
+                  Download
+                </button>
+              </div>
             </div>
 
-            <div class="output-footer">
-              <div class="output-copy">
-                <strong>{{ outputName }}</strong>
-                <span>
-                  <icon-mdi-check-circle-outline />
-                  Processed locally
-                </span>
-              </div>
-              <button type="button" class="download-button" @click="downloadUrl(outputUrl, outputName)">
-                <icon-mdi-download />
-                Download file
-              </button>
-            </div>
+            <button v-if="doneItems.length > 1" type="button" class="download-all-button" @click="downloadAll">
+              <icon-mdi-download />
+              Download all {{ doneItems.length }} files
+            </button>
           </section>
 
           <div v-else class="output-empty">
@@ -1040,15 +1147,58 @@ async function convert() {
   font-size: 22px;
 }
 
-.file-card {
+.file-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.file-list-head {
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  color: var(--app-text-muted);
+  font-size: 11.5px;
+  font-weight: 650;
+}
+
+.text-action {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--studio-accent);
+  cursor: pointer;
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 650;
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+}
+
+.file-card {
+  display: flex;
+  width: 100%;
+  align-items: center;
   gap: 12px;
-  margin-top: 14px;
   padding: 12px;
   border: 1px solid var(--app-border);
   border-radius: 12px;
   background: var(--app-surface);
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+
+  &:hover,
+  &.active {
+    border-color: var(--studio-accent);
+    background: color-mix(in srgb, var(--studio-accent) 7%, var(--app-surface));
+  }
 }
 
 .file-card-icon {
@@ -1079,6 +1229,14 @@ async function convert() {
   span {
     color: var(--app-text-muted);
     font-size: 11px;
+  }
+
+  .file-error {
+    display: block;
+    margin-top: 2px;
+    color: #ef4444;
+    font-size: 10.5px;
+    line-height: 1.4;
   }
 }
 
@@ -1411,6 +1569,7 @@ input[type='range'] {
 
 .output-copy {
   min-width: 0;
+  flex: 1;
 
   strong {
     display: block;
@@ -1433,6 +1592,63 @@ input[type='range'] {
   svg {
     color: #22c55e;
     font-size: 14px;
+  }
+}
+
+.output-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.output-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border: 1px solid color-mix(in srgb, var(--studio-accent) 22%, var(--app-border));
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--studio-accent) 5%, var(--app-surface));
+}
+
+.output-thumb {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--app-surface-2);
+  color: var(--studio-accent);
+  font-size: 22px;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.download-all-button {
+  display: inline-flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 11px 13px;
+  border: 1px solid var(--studio-accent);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--studio-accent);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+
+  &:hover {
+    background: color-mix(in srgb, var(--studio-accent) 10%, transparent);
   }
 }
 
