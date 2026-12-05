@@ -8,23 +8,7 @@ useHead({
     { name: 'keywords', content: 'FAQ, frequently asked questions, allinonekit help, how to use tools, free developer tools questions, privacy questions' },
   ],
 });
-</script>
 
-<template>
-  <div class="legal-page">
-    <header class="legal-header">
-      <span class="section-label">Workspace</span>
-      <h1>Frequently Asked Questions</h1>
-      <p>Find answers to common questions about Allinonekit's free online developer tools.</p>
-    </header>
-
-    <c-card class="legal-card">
-      <c-markdown :markdown="faqContent" />
-    </c-card>
-  </div>
-</template>
-
-<script setup lang="ts">
 const faqContent = `
 # Frequently Asked Questions
 
@@ -123,6 +107,20 @@ Allinonekit is free, but hosting and domains cost money. You can support us via:
 Yes! The project is open-source under GPL-3.0. Clone the repo, install dependencies with \`pnpm install\`, and build with \`pnpm build\`. See README for details.
 `;
 </script>
+
+<template>
+  <div class="legal-page">
+    <header class="legal-header">
+      <span class="section-label">Workspace</span>
+      <h1>Frequently Asked Questions</h1>
+      <p>Find answers to common questions about Allinonekit's free online developer tools.</p>
+    </header>
+
+    <c-card class="legal-card">
+      <c-markdown :markdown="faqContent" />
+    </c-card>
+  </div>
+</template>
 
 <style scoped lang="less">
 .legal-page {

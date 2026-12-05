@@ -8,23 +8,7 @@ useHead({
     { name: 'keywords', content: 'privacy policy, allinonekit privacy, data protection, online tools privacy, GDPR, no tracking' },
   ],
 });
-</script>
 
-<template>
-  <div class="legal-page">
-    <header class="legal-header">
-      <span class="section-label">Workspace</span>
-      <h1>Privacy Policy</h1>
-      <p>Your privacy matters. Learn how Allinonekit protects your data when using our free online developer tools.</p>
-    </header>
-
-    <c-card class="legal-card">
-      <c-markdown :markdown="privacyContent" />
-    </c-card>
-  </div>
-</template>
-
-<script setup lang="ts">
 const privacyContent = `
 # Privacy Policy
 
@@ -88,6 +72,21 @@ We may update this privacy policy from time to time. Changes will be posted on t
 If you have questions about this policy, contact us at [support@allinonekit.com](mailto:support@allinonekit.com).
 `;
 </script>
+
+<template>
+  <div class="legal-page">
+    <header class="legal-header">
+      <span class="section-label">Workspace</span>
+      <h1>Privacy Policy</h1>
+      <p>Your privacy matters. Learn how Allinonekit protects your data when using our free online developer tools.</p>
+    </header>
+
+    <c-card class="legal-card">
+      <c-markdown :markdown="privacyContent" />
+    </c-card>
+  </div>
+</template>
+
 
 <style scoped lang="less">
 .legal-page {

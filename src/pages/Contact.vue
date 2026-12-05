@@ -8,23 +8,7 @@ useHead({
     { name: 'keywords', content: 'contact allinonekit, feedback, support, developer tools contact, bug report, feature request' },
   ],
 });
-</script>
 
-<template>
-  <div class="legal-page">
-    <header class="legal-header">
-      <span class="section-label">Workspace</span>
-      <h1>Contact Us</h1>
-      <p>We'd love to hear from you. Send us a message and we'll respond as soon as possible.</p>
-    </header>
-
-    <c-card class="legal-card">
-      <c-markdown :markdown="contactContent" />
-    </c-card>
-  </div>
-</template>
-
-<script setup lang="ts">
 const contactContent = `
 # Contact Us
 
@@ -52,6 +36,20 @@ Follow us for updates and announcements:
 Allinonekit is a free, open-source collection of 100+ web tools for developers and IT professionals. All tools run entirely in your browser - no data leaves your device.
 `;
 </script>
+
+<template>
+  <div class="legal-page">
+    <header class="legal-header">
+      <span class="section-label">Workspace</span>
+      <h1>Contact Us</h1>
+      <p>We'd love to hear from you. Send us a message and we'll respond as soon as possible.</p>
+    </header>
+
+    <c-card class="legal-card">
+      <c-markdown :markdown="contactContent" />
+    </c-card>
+  </div>
+</template>
 
 <style scoped lang="less">
 .legal-page {

@@ -62,7 +62,7 @@ const menuOptions = computed(() =>
 <template>
   <div class="sidebar-filter">
     <icon-mdi-search class="filter-icon" />
-    <input v-model="query" type="search" placeholder="Filter tools..." :aria-label="Filter tools">
+    <input v-model="query" type="search" placeholder="Filter tools..." aria-label="Filter tools">
     <button v-if="query" type="button" class="filter-clear" aria-label="Clear filter" @click="query = ''">
       <icon-mdi-close />
     </button>

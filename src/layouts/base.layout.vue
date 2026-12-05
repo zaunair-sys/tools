@@ -70,10 +70,10 @@ const topbarLabel = computed(() => {
           <nav class="footer-nav" aria-label="Legal and info links">
             <c-link to="/about" class="footer-link">About</c-link>
             <c-link to="/contact" class="footer-link">Contact</c-link>
+            <c-link to="/disclaimer" class="footer-link">Disclaimer</c-link>
             <c-link to="/privacy-policy" class="footer-link">Privacy Policy</c-link>
             <c-link to="/terms-conditions" class="footer-link">Terms & Conditions</c-link>
             <c-link to="/cookie-policy" class="footer-link">Cookie Policy</c-link>
-            <c-link to="/disclaimer" class="footer-link">Disclaimer</c-link>
             <c-link to="/faq" class="footer-link">FAQ</c-link>
           </nav>
           <div class="footer-credit">
@@ -221,7 +221,7 @@ const topbarLabel = computed(() => {
 
 .sidebar-footer {
   flex: none;
-  padding: 14px 20px 18px;
+  padding: 12px 5px 12px;
   border-top: 1px solid var(--app-border);
   color: var(--app-text-muted);
   font-size: 11px;
@@ -232,7 +232,7 @@ const topbarLabel = computed(() => {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 16px;
+    gap: 7px;
     margin-bottom: 8px;
 
     .footer-link {

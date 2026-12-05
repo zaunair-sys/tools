@@ -166,7 +166,7 @@ function onUpdateFavoriteTools() {
       </div>
 
       <div v-if="config.showBanner && activeCategory === null" class="banner-wrapper">
-        <ColoredCard :title="Follow the project" :icon="IconHeart">
+        <ColoredCard title="Follow the project" :icon="IconHeart">
           Allinonekit is 100% free and open-source. We have no venture capital, no corporate sponsors, and no mandatory fees. The project is sustained by:
           <ul>
             <li>Voluntary donations — [Buy Me a Coffee](https://www.buymeacoffee.com/cthmsst), GitHub Sponsors</li>
@@ -206,7 +206,7 @@ function onUpdateFavoriteTools() {
           <div v-if="toolStore.favoriteTools.length > 0" class="tool-section">
             <div class="tool-section-title">
               <h3>Favorite tools</h3>
-              <c-tooltip :tooltip="Toggle to reorder via drag and drop">
+              <c-tooltip tooltip="Toggle to reorder via drag and drop">
                 <n-icon :component="IconDragDrop" size="17" />
               </c-tooltip>
             </div>

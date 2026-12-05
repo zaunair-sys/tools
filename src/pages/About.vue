@@ -2,23 +2,7 @@
 import { useHead } from '@vueuse/head';
 
 useHead({ title: 'About - Allinonekit' });
-</script>
 
-<template>
-  <div class="about-page">
-    <header class="about-header">
-      <span class="section-label">Workspace</span>
-      <h1>About Allinonekit</h1>
-      <p>A free, open-source toolbox built for people who work with technology.</p>
-    </header>
-
-    <c-card class="about-card">
-      <c-markdown :markdown="aboutContent" />
-    </c-card>
-  </div>
-</template>
-
-<script setup lang="ts">
 const aboutContent = `
 # About Allinonekit
 
@@ -49,6 +33,21 @@ Allinonekit is free, but hosting and domains cost money. You can support us via:
 - Contributing code or translations
 `;
 </script>
+
+<template>
+  <div class="about-page">
+    <header class="about-header">
+      <span class="section-label">Workspace</span>
+      <h1>About Allinonekit</h1>
+      <p>A free, open-source toolbox built for people who work with technology.</p>
+    </header>
+
+    <c-card class="about-card">
+      <c-markdown :markdown="aboutContent" />
+    </c-card>
+  </div>
+</template>
+
 
 <style scoped lang="less">
 .about-page {

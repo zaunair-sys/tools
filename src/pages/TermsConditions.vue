@@ -8,23 +8,7 @@ useHead({
     { name: 'keywords', content: 'terms and conditions, terms of use, allinonekit terms, legal terms, free tools terms, developer tools terms' },
   ],
 });
-</script>
 
-<template>
-  <div class="legal-page">
-    <header class="legal-header">
-      <span class="section-label">Workspace</span>
-      <h1>Terms & Conditions</h1>
-      <p>Please read these terms and conditions carefully before using Allinonekit's free online developer tools.</p>
-    </header>
-
-    <c-card class="legal-card">
-      <c-markdown :markdown="termsContent" />
-    </c-card>
-  </div>
-</template>
-
-<script setup lang="ts">
 const termsContent = `
 # Terms and Conditions
 
@@ -83,6 +67,21 @@ These Terms are governed by the laws of the jurisdiction where the operator resi
 If you have questions about these Terms, contact us at [support@allinonekit.com](mailto:support@allinonekit.com).
 `;
 </script>
+
+<template>
+  <div class="legal-page">
+    <header class="legal-header">
+      <span class="section-label">Workspace</span>
+      <h1>Terms & Conditions</h1>
+      <p>Please read these terms and conditions carefully before using Allinonekit's free online developer tools.</p>
+    </header>
+
+    <c-card class="legal-card">
+      <c-markdown :markdown="termsContent" />
+    </c-card>
+  </div>
+</template>
+
 
 <style scoped lang="less">
 .legal-page {

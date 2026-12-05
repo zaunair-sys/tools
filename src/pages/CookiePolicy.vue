@@ -8,23 +8,7 @@ useHead({
     { name: 'keywords', content: 'cookie policy, allinonekit cookies, local storage, essential cookies, theme preferences, favorites storage' },
   ],
 });
-</script>
 
-<template>
-  <div class="legal-page">
-    <header class="legal-header">
-      <span class="section-label">Workspace</span>
-      <h1>Cookie Policy</h1>
-      <p>Learn about how we use cookies and local storage on Allinonekit to enhance your experience.</p>
-    </header>
-
-    <c-card class="legal-card">
-      <c-markdown :markdown="cookieContent" />
-    </c-card>
-  </div>
-</template>
-
-<script setup lang="ts">
 const cookieContent = `
 # Cookie Policy
 
@@ -79,6 +63,21 @@ Since we don't use non-essential cookies or tracking technologies, no cookie con
 If you have questions about this policy, contact us at [support@allinonekit.com](mailto:support@allinonekit.com).
 `;
 </script>
+
+<template>
+  <div class="legal-page">
+    <header class="legal-header">
+      <span class="section-label">Workspace</span>
+      <h1>Cookie Policy</h1>
+      <p>Learn about how we use cookies and local storage on Allinonekit to enhance your experience.</p>
+    </header>
+
+    <c-card class="legal-card">
+      <c-markdown :markdown="cookieContent" />
+    </c-card>
+  </div>
+</template>
+
 
 <style scoped lang="less">
 .legal-page {

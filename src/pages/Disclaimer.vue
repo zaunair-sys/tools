@@ -8,23 +8,7 @@ useHead({
     { name: 'keywords', content: 'disclaimer, allinonekit disclaimer, no warranty, as-is tools, free online tools disclaimer, developer tools legal' },
   ],
 });
-</script>
 
-<template>
-  <div class="legal-page">
-    <header class="legal-header">
-      <span class="section-label">Workspace</span>
-      <h1>Disclaimer</h1>
-      <p>Important legal disclaimers regarding the use of Allinonekit's free online developer tools.</p>
-    </header>
-
-    <c-card class="legal-card">
-      <c-markdown :markdown="disclaimerContent" />
-    </c-card>
-  </div>
-</template>
-
-<script setup lang="ts">
 const disclaimerContent = `
 # Disclaimer
 
@@ -78,6 +62,21 @@ We may update this disclaimer from time to time. Changes will be posted on this 
 For questions, contact us at [support@allinonekit.com](mailto:support@allinonekit.com).
 `;
 </script>
+
+<template>
+  <div class="legal-page">
+    <header class="legal-header">
+      <span class="section-label">Workspace</span>
+      <h1>Disclaimer</h1>
+      <p>Important legal disclaimers regarding the use of Allinonekit's free online developer tools.</p>
+    </header>
+
+    <c-card class="legal-card">
+      <c-markdown :markdown="disclaimerContent" />
+    </c-card>
+  </div>
+</template>
+
 
 <style scoped lang="less">
 .legal-page {

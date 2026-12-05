@@ -8,23 +8,7 @@ useHead({
     { name: 'keywords', content: 'editorial policy, allinonekit editorial standards, content quality, unbiased tools, developer tools guidelines' },
   ],
 });
-</script>
 
-<template>
-  <div class="legal-page">
-    <header class="legal-header">
-      <span class="section-label">Workspace</span>
-      <h1>Editorial Policy</h1>
-      <p>Our commitment to providing accurate, unbiased, and high-quality free online developer tools.</p>
-    </header>
-
-    <c-card class="legal-card">
-      <c-markdown :markdown="editorialContent" />
-    </c-card>
-  </div>
-</template>
-
-<script setup lang="ts">
 const editorialContent = `
 # Editorial Policy
 
@@ -95,6 +79,21 @@ Third-party libraries used in tools are credited in:
 We welcome feedback on tool accuracy, usability, and suggestions. Open a [GitHub issue](https://github.com/CorentinTh/it-tools/issues) or email **hello@allinonekit.com**.
 `;
 </script>
+
+<template>
+  <div class="legal-page">
+    <header class="legal-header">
+      <span class="section-label">Workspace</span>
+      <h1>Editorial Policy</h1>
+      <p>Our commitment to providing accurate, unbiased, and high-quality free online developer tools.</p>
+    </header>
+
+    <c-card class="legal-card">
+      <c-markdown :markdown="editorialContent" />
+    </c-card>
+  </div>
+</template>
+
 
 <style scoped lang="less">
 .legal-page {
