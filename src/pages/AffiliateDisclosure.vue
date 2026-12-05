@@ -8,23 +8,7 @@ useHead({
     { name: 'keywords', content: 'affiliate disclosure, allinonekit affiliates, sponsorship, support development, free tools funding' },
   ],
 });
-</script>
 
-<template>
-  <div class="legal-page">
-    <header class="legal-header">
-      <span class="section-label">Workspace</span>
-      <h1>Affiliate Disclosure</h1>
-      <p>Transparency about affiliate relationships and how we fund Allinonekit's free online developer tools.</p>
-    </header>
-
-    <c-card class="legal-card">
-      <c-markdown :markdown="affiliateContent" />
-    </c-card>
-  </div>
-</template>
-
-<script setup lang="ts">
 const affiliateContent = `
 # Affiliate Disclosure
 
@@ -81,6 +65,20 @@ Our primary commitment is to the open-source community. All tools remain free, o
 Visit [Contact](/contact) or email **hello@allinonekit.com**.
 `;
 </script>
+
+<template>
+  <div class="legal-page">
+    <header class="legal-header">
+      <span class="section-label">Workspace</span>
+      <h1>Affiliate Disclosure</h1>
+      <p>Transparency about affiliate relationships and how we fund Allinonekit's free online developer tools.</p>
+    </header>
+
+    <c-card class="legal-card">
+      <c-markdown :markdown="affiliateContent" />
+    </c-card>
+  </div>
+</template>
 
 <style scoped lang="less">
 .legal-page {
