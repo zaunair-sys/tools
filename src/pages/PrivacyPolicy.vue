@@ -4,8 +4,11 @@ import { useHead } from '@vueuse/head';
 useHead({
   title: 'Privacy Policy - Allinonekit',
   meta: [
-    { name: 'description', content: 'Allinonekit Privacy Policy. Learn how we protect your privacy when using our free online developer tools. No tracking, no data collection, all tools run locally in your browser.' },
+    { name: 'description', content: 'Allinonekit Privacy Policy. Learn how we protect privacy when using our free online developer tools. No tracking, no data collection; tools run locally.' },
     { name: 'keywords', content: 'privacy policy, allinonekit privacy, data protection, online tools privacy, GDPR, no tracking' },
+  ],
+  link: [
+    { rel: 'canonical', href: 'https://allinonekit.com/privacy-policy' },
   ],
 });
 

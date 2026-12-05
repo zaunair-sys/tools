@@ -38,43 +38,43 @@ export const allinonekitCatalog: AllInOneKitCatalogEntry[] = [
     category: 'QR Code',
     label: 'email qrcode',
     href: '/email-qrcode',
-    description: 'Convert your texts into Bionic Reading mode to read them faster than before',
+    description: 'Create a scannable email QR code that opens a pre-filled message with recipient, subject, and body.',
   },
   {
     category: 'QR Code',
     label: 'link qrcode',
     href: '/link-qrcode',
-    description: 'Convert your text or string to uppercase, lowercase, title case & sentence case',
+    description: 'Generate a QR code for any URL or link. Customize colors and style, then download a high-quality image instantly.',
   },
   {
     category: 'QR Code',
     label: 'sms qrcode',
     href: '/sms-qrcode',
-    description: 'Enter binary code to convert it into readable text. Ensure the binary is separated by spaces for accurate conversion.',
+    description: 'Create an SMS QR code that opens a pre-filled text message with a phone number and message.',
   },
   {
     category: 'QR Code',
     label: 'text qrcode',
     href: '/text-qrcode',
-    description: 'enerate clean and customizable slugs from your text with advanced options like removing numbers, changing case, and selecting separators. Simple, fast, and perfect for your SEO needs.',
+    description: 'Turn any text or string into a scannable QR code. Customize the design and download a high-resolution image.',
   },
   {
     category: 'QR Code',
     label: 'vcard qrcode',
     href: '/vcard-qrcode',
-    description: 'Convert your Morse Code input into readable text. Ensure proper formatting with spaces between letters and double spaces between words.',
+    description: 'Create a vCard QR code with name, phone, email, and company so contacts can save your details in one scan.',
   },
   {
     category: 'QR Code',
     label: 'whatsapp qrcode',
     href: '/whatsapp-qrcode',
-    description: 'Quickly sort a list of words in either ascending or descending order. Use this tool for better organization, SEO, or content management.',
+    description: 'Generate a WhatsApp QR code that opens a chat with a pre-filled message, processed locally in your browser.',
   },
   {
     category: 'QR Code',
     label: 'wifi qrcode',
     href: '/wifi-qrcode',
-    description: 'Generate clean and customizable slugs from your text with advanced options like removing numbers, changing case, and selecting separators. Simple, fast, and perfect for your SEO needs.',
+    description: 'Create a WiFi QR code so guests can connect to your network by scanning. Supports SSID, password, and security type.',
   },
 
   {
@@ -259,7 +259,7 @@ export const allinonekitCatalog: AllInOneKitCatalogEntry[] = [
     category: 'text tools',
     label: 'convert text to binary',
     href: '/text-tools/convert-text-to-binary',
-    description: 'Generate clean and customizable slugs from your text with advanced options like removing numbers, changing case, and selecting separators. Simple, fast, and perfect for your SEO needs.',
+    description: 'Convert text to binary code instantly. Every character becomes an 8-bit binary sequence.',
     toolPath: '/text-to-binary',
   },
   {
@@ -273,7 +273,7 @@ export const allinonekitCatalog: AllInOneKitCatalogEntry[] = [
     category: 'text tools',
     label: 'converter text to morse code',
     href: '/text-tools/converter-text-to-morse-code',
-    description: 'Quickly sort a list of words in either ascending or descending order. Use this tool for better organization, SEO, or content management.',
+    description: 'Convert text to Morse code instantly. Translate letters, numbers, and punctuation into dots and dashes.',
     toolPath: '/morse-code',
   },
   {
@@ -287,7 +287,7 @@ export const allinonekitCatalog: AllInOneKitCatalogEntry[] = [
     category: 'text tools',
     label: 'multiple whitespace remover',
     href: '/text-tools/multiple-whitespace-remover',
-    description: 'Enter binary code to convert it into readable text. Ensure the binary is separated by spaces for accurate conversion',
+    description: 'Remove extra spaces, tabs, and duplicate whitespace from your text instantly to clean up formatting.',
     toolPath: '/text-cleanup',
   },
   {

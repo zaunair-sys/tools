@@ -9,7 +9,16 @@ import { config } from '@/config';
 
 const toolStore = useToolStore();
 
-useHead({ title: 'Allinonekit - Handy online tools for developers' });
+useHead({
+  title: 'Allinonekit - Handy online tools for developers',
+  meta: [
+    { name: 'description', content: 'Allinonekit is a free collection of handy online tools for developers and IT professionals. Every tool runs locally in your browser with fast and great UX.' },
+    { name: 'keywords', content: 'online tools, developer tools, it tools, free tools, web tools, allinonekit' },
+  ],
+  link: [
+    { rel: 'canonical', href: 'https://allinonekit.com/' },
+  ],
+});
 
 const favoriteTools = computed(() => toolStore.favoriteTools);
 const activeCategory = ref<string | null>(null);

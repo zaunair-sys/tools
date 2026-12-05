@@ -1,7 +1,14 @@
 <script setup lang="ts">
 import { useHead } from '@vueuse/head';
 
-useHead({ title: 'Page not found - Allinonekit' });
+useHead({
+  title: 'Page not found - Allinonekit',
+  meta: [
+    { name: 'description', content: 'Page not found. The page you are looking for could not be found. Browse the free online developer tools on the Allinonekit home page to find what you need.' },
+    { name: 'keywords', content: 'page not found, 404, allinonekit, developer tools, free online tools' },
+    { name: 'robots', content: 'noindex' },
+  ],
+});
 </script>
 
 <template>

@@ -4,8 +4,11 @@ import { useHead } from '@vueuse/head';
 useHead({
   title: 'Affiliate Disclosure - Allinonekit',
   meta: [
-    { name: 'description', content: 'Allinonekit Affiliate Disclosure. We may earn commissions from affiliate links on our website. This helps support the development and hosting of our free online developer tools.' },
+    { name: 'description', content: 'Allinonekit Affiliate Disclosure. We may earn commissions from affiliate links. This helps support the development and hosting of our free online tools.' },
     { name: 'keywords', content: 'affiliate disclosure, allinonekit affiliates, sponsorship, support development, free tools funding' },
+  ],
+  link: [
+    { rel: 'canonical', href: 'https://allinonekit.com/affiliate-disclosure' },
   ],
 });
 

@@ -4,8 +4,11 @@ import { useHead } from '@vueuse/head';
 useHead({
   title: 'DMCA & Copyright - Allinonekit',
   meta: [
-    { name: 'description', content: 'Allinonekit DMCA and Copyright Policy. Information on how to report copyright infringement and our policy for handling DMCA takedown requests for our free online developer tools.' },
+    { name: 'description', content: 'Allinonekit DMCA and Copyright Policy. Learn how to report copyright infringement and how we handle takedown requests for all of our free online tools.' },
     { name: 'keywords', content: 'DMCA, copyright policy, allinonekit DMCA, copyright infringement, takedown request, intellectual property' },
+  ],
+  link: [
+    { rel: 'canonical', href: 'https://allinonekit.com/dmca-copyright' },
   ],
 });
 

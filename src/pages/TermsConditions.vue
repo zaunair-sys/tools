@@ -4,8 +4,11 @@ import { useHead } from '@vueuse/head';
 useHead({
   title: 'Terms & Conditions - Allinonekit',
   meta: [
-    { name: 'description', content: 'Allinonekit Terms and Conditions of Use. By using our free online developer tools, you agree to these terms. All tools are provided as-is, run locally in your browser.' },
+    { name: 'description', content: 'Allinonekit Terms and Conditions of Use. By using our free online developer tools, you agree to these terms. All tools are provided as-is and run locally.' },
     { name: 'keywords', content: 'terms and conditions, terms of use, allinonekit terms, legal terms, free tools terms, developer tools terms' },
+  ],
+  link: [
+    { rel: 'canonical', href: 'https://allinonekit.com/terms-conditions' },
   ],
 });
 

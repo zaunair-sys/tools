@@ -1,7 +1,16 @@
 <script setup lang="ts">
 import { useHead } from '@vueuse/head';
 
-useHead({ title: 'About - Allinonekit' });
+useHead({
+  title: 'About - Allinonekit',
+  meta: [
+    { name: 'description', content: 'Learn about Allinonekit, a free and open-source collection of 100+ browser-based tools for developers and IT professionals. All tools run in your browser.' },
+    { name: 'keywords', content: 'about allinonekit, free developer tools, open source tools, browser tools, privacy first tools' },
+  ],
+  link: [
+    { rel: 'canonical', href: 'https://allinonekit.com/about' },
+  ],
+});
 
 const aboutContent = `
 # About Allinonekit

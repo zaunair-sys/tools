@@ -4,8 +4,11 @@ import { useHead } from '@vueuse/head';
 useHead({
   title: 'Contact Us - Allinonekit',
   meta: [
-    { name: 'description', content: 'Get in touch with the Allinonekit team. We\'d love to hear your feedback, suggestions, or questions about our free online developer tools.' },
+    { name: 'description', content: 'Get in touch with the Allinonekit team. We would love to hear your feedback, suggestions, or questions about our free online developer tools and services.' },
     { name: 'keywords', content: 'contact allinonekit, feedback, support, developer tools contact, bug report, feature request' },
+  ],
+  link: [
+    { rel: 'canonical', href: 'https://allinonekit.com/contact' },
   ],
 });
 

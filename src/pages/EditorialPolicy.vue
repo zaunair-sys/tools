@@ -4,8 +4,11 @@ import { useHead } from '@vueuse/head';
 useHead({
   title: 'Editorial Policy - Allinonekit',
   meta: [
-    { name: 'description', content: 'Allinonekit Editorial Policy. Learn about our commitment to providing accurate, unbiased, and high-quality free online developer tools. Our editorial standards and content guidelines.' },
+    { name: 'description', content: 'Allinonekit Editorial Policy. Learn about our commitment to accurate, unbiased and high-quality free online developer tools and our editorial standards.' },
     { name: 'keywords', content: 'editorial policy, allinonekit editorial standards, content quality, unbiased tools, developer tools guidelines' },
+  ],
+  link: [
+    { rel: 'canonical', href: 'https://allinonekit.com/editorial-policy' },
   ],
 });
 

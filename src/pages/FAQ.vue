@@ -4,8 +4,11 @@ import { useHead } from '@vueuse/head';
 useHead({
   title: 'Frequently Asked Questions - Allinonekit',
   meta: [
-    { name: 'description', content: 'Allinonekit FAQ. Find answers to common questions about our free online developer tools, privacy, features, and how to use the toolbox effectively.' },
+    { name: 'description', content: 'Allinonekit FAQ. Find answers to common questions about our free online developer tools, privacy, features, and how to get the most out of the toolbox.' },
     { name: 'keywords', content: 'FAQ, frequently asked questions, allinonekit help, how to use tools, free developer tools questions, privacy questions' },
+  ],
+  link: [
+    { rel: 'canonical', href: 'https://allinonekit.com/faq' },
   ],
 });
 

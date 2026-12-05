@@ -4,8 +4,11 @@ import { useHead } from '@vueuse/head';
 useHead({
   title: 'Cookie Policy - Allinonekit',
   meta: [
-    { name: 'description', content: 'Allinonekit Cookie Policy. Learn about cookies and local storage usage on our website. We use minimal cookies only for essential functionality like theme preferences and favorites.' },
+    { name: 'description', content: 'Allinonekit Cookie Policy. Learn how cookies and local storage are used on our site. We only use essential storage for theme preferences and favorites.' },
     { name: 'keywords', content: 'cookie policy, allinonekit cookies, local storage, essential cookies, theme preferences, favorites storage' },
+  ],
+  link: [
+    { rel: 'canonical', href: 'https://allinonekit.com/cookie-policy' },
   ],
 });
 

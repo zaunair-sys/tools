@@ -4,8 +4,11 @@ import { useHead } from '@vueuse/head';
 useHead({
   title: 'Disclaimer - Allinonekit',
   meta: [
-    { name: 'description', content: 'Allinonekit Disclaimer. Our free online developer tools are provided as-is without warranties. All tools run locally in your browser for privacy and security.' },
+    { name: 'description', content: 'Allinonekit Disclaimer. Free online developer tools are provided as-is without warranties. All tools run locally in your browser for privacy and safety.' },
     { name: 'keywords', content: 'disclaimer, allinonekit disclaimer, no warranty, as-is tools, free online tools disclaimer, developer tools legal' },
+  ],
+  link: [
+    { rel: 'canonical', href: 'https://allinonekit.com/disclaimer' },
   ],
 });
 

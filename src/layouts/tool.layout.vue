@@ -10,6 +10,7 @@ import ToolCard from '@/components/ToolCard.vue';
 import { useCopy } from '@/composable/copy';
 import { formatToolName, useToolStore } from '@/tools/tools.store';
 import type { Tool } from '@/tools/tools.types';
+import { buildToolMetaDescription } from '@/tools/tools.meta';
 
 const route = useRoute();
 const message = useMessage();
@@ -20,11 +21,21 @@ const head = computed<HeadObject>(() => ({
   meta: [
     {
       name: 'description',
-      content: route.meta?.description as string,
+      content: buildToolMetaDescription({
+        name: String(route.meta.name),
+        description: route.meta?.description as string,
+        category: route.meta?.category as string,
+      }),
     },
     {
       name: 'keywords',
       content: ((route.meta.keywords ?? []) as string[]).join(','),
+    },
+  ],
+  link: [
+    {
+      rel: 'canonical',
+      href: `https://allinonekit.com${route.path}`,
     },
   ],
 }));
