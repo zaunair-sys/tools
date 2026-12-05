@@ -8,23 +8,7 @@ useHead({
     { name: 'keywords', content: 'DMCA, copyright policy, allinonekit DMCA, copyright infringement, takedown request, intellectual property' },
   ],
 });
-</script>
 
-<template>
-  <div class="legal-page">
-    <header class="legal-header">
-      <span class="section-label">Workspace</span>
-      <h1>DMCA & Copyright Policy</h1>
-      <p>Our policy for handling copyright infringement claims and DMCA takedown requests.</p>
-    </header>
-
-    <c-card class="legal-card">
-      <c-markdown :markdown="dmcaContent" />
-    </c-card>
-  </div>
-</template>
-
-<script setup lang="ts">
 const dmcaContent = `
 # DMCA & Copyright Policy
 
@@ -91,6 +75,20 @@ For copyright questions: **dmca@allinonekit.com** or see [Contact](/contact).
 *This policy is not legal advice. Consult an attorney for specific legal questions.*
 `;
 </script>
+
+<template>
+  <div class="legal-page">
+    <header class="legal-header">
+      <span class="section-label">Workspace</span>
+      <h1>DMCA & Copyright Policy</h1>
+      <p>Our policy for handling copyright infringement claims and DMCA takedown requests.</p>
+    </header>
+
+    <c-card class="legal-card">
+      <c-markdown :markdown="dmcaContent" />
+    </c-card>
+  </div>
+</template>
 
 <style scoped lang="less">
 .legal-page {
